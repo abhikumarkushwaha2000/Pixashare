@@ -1,0 +1,3 @@
+.email-availability{display:block;min-height:1.35em;margin-top:5px;color:var(--muted);font-size:.88rem}
+.email-availability[data-state="available"]{color:#29865b}
+.email-availability[data-state="registered"],.email-availability[data-state="invalid"],.email-availability[data-state="limited"]{color:#c14f57}

@@ -1,0 +1,5 @@
+PixaShare static Netlify deployment
+
+This package contains the current Django-rendered homepage, browser-based image tools, and legal pages.
+Image work runs in the visitor's browser. This static deployment has no Django server, database, admin,
+accounts, server-side analytics, or server uploads. Do not upload the source project ZIP to Netlify.

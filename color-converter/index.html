@@ -1,0 +1,202 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="cOgFNntNYbxA8hlbDKIxylMhQevtrjfeWLK63vfFC9qS7QNyCCAsWCP9qtU2euu2">
+<script>
+document.documentElement.dataset.initialLoading = "true";
+let initialLoadFallback;
+const clearInitialLoading = () => {
+    delete document.documentElement.dataset.initialLoading;
+    window.clearTimeout(initialLoadFallback);
+};
+document.addEventListener("DOMContentLoaded", clearInitialLoading, { once: true });
+initialLoadFallback = window.setTimeout(clearInitialLoading, 4000);
+window.addEventListener("pageshow", (event) => { if (event.persisted) delete document.documentElement.dataset.initialLoading; });
+</script>
+<style>
+html[data-initial-loading="true"] body::before{content:"";position:fixed;z-index:10001;top:0;right:0;left:0;width:35%;height:3px;background:#4f46e5;box-shadow:0 0 12px #4f46e588;animation:pixa-initial-sweep .95s ease-in-out infinite alternate;pointer-events:none}
+@keyframes pixa-initial-sweep{from{transform:translateX(0) scaleX(.55);transform-origin:left}to{transform:translateX(185%) scaleX(1.1);transform-origin:left}}
+@media(prefers-reduced-motion:reduce){html[data-initial-loading="true"] body::before{width:64%;animation:none}}
+</style>
+<title>Color Converter · PixaShare</title>
+<link rel="stylesheet" href="/static/css/base.css?v=81">
+<link rel="stylesheet" href="/static/css/mobile-responsive.css?v=1">
+    <link rel="stylesheet" href="/static/css/site-footer.css?v=3">
+<link rel="stylesheet" href="/static/css/category-nav.css?v=3">
+<link rel="stylesheet" href="/static/css/mobile-navigation.css?v=1">
+<link data-page-style rel="stylesheet" href="/static/css/color-converter.css?v=5">
+<link rel="stylesheet" href="/static/css/tool-button-colors.css?v=1">
+<script>
+(function(){
+    const savedTheme=localStorage.getItem("theme");
+    document.documentElement.dataset.theme=savedTheme||"dark";
+})();
+</script>
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="/">PixaShare</a>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-mobile-nav-toggle>
+        <span class="mobile-nav-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden">Open navigation</span>
+    </button>
+    <nav id="primary-navigation" aria-label="Main navigation">
+        <a href="/" >Home</a>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Edit</summary>
+            <div class="nav-category-menu" aria-label="Edit tools">
+                <a href="/adjust-image/">Adjust Image</a><a href="/sharpen-image/">Sharpen Image</a><a href="/blur-image/">Blur Image</a><a href="/photo-to-sketch/">Photo to Sketch</a><a href="/grayscale-image/">Grayscale / Black &amp; White</a><a href="/ascii-art-converter/">ASCII Art Converter</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Transform</summary>
+            <div class="nav-category-menu" aria-label="Transform tools">
+                <a href="/resize-image/">Resize Image</a><a href="/crop-image/">Crop Image</a><a href="/circle-crop/">Circle Crop</a><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a><a href="/collage-maker/">Collage Maker</a><a href="/add-watermark/">Add Watermark</a><a href="/add-border/">Add Border</a><a href="/add-border-frame/">Add Border Frame</a><a href="/text-overlay/">Text Overlay</a><a href="/image-annotator/">Image Annotator</a><a href="/favicon-generator/">Favicon Generator</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Optimize</summary>
+            <div class="nav-category-menu" aria-label="Optimize tools">
+                <a href="/compress-image/">Image Compressor</a><a href="/remove-background/">Remove Background</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Documents</summary>
+            <div class="nav-category-menu" aria-label="Documents tools">
+                <a href="/image-to-pdf/">Image to PDF</a><a href="/pdf-to-image/">PDF to Image</a><a href="/extract-images-from-pdf/">Extract Images from PDF</a><a href="/docs-tool-jpg/">Docs Tool JPG</a><a href="/docs-to-png/">Docs to PNG</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Metadata</summary>
+            <div class="nav-category-menu" aria-label="Metadata tools">
+                <a href="/exif-viewer/">EXIF Viewer</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-to-base64/">Image to Base64</a><a href="/image-steganography/">Image Steganography</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Color</summary>
+            <div class="nav-category-menu" aria-label="Color tools">
+                <a href="/color-converter/">Color Converter</a>
+            </div>
+        </details>
+        
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true" data-theme-icon>☾</span></button>
+    </nav>
+</header>
+
+<div id="page-messages">
+
+</div>
+
+
+<main class="wrap color-tool-page" data-color-tool data-tool-analytics="color-converter">
+    <header class="color-tool-heading">
+        <span class="color-tool-mark" aria-hidden="true">◉</span>
+        <div><span class="eyebrow">PIXASHARE · COLOR STUDIO</span><h1>Color Converter</h1><p>Pick colors, create palettes, convert color codes, and check contrast in one place.</p></div>
+    </header>
+    <nav class="color-tool-jump" aria-label="Color tool sections">
+        <a href="#color-picker">Image &amp; picker</a><a href="#color-palette">Palette</a><a href="#color-convert">HEX ↔ RGB</a><a href="#color-contrast">Contrast checker</a>
+    </nav>
+    <section class="color-panel" id="color-picker" aria-labelledby="color-picker-title">
+        <div class="color-panel-heading"><div><span class="eyebrow">01 · ONE SHARED IMAGE</span><h2 id="color-picker-title">Image Color Picker</h2><p>Upload once. The same image powers the picker and palette extractor.</p></div></div>
+        <div class="picker-layout">
+            <div class="picker-preview-panel"><div class="picker-preview-label"><span>PREVIEW</span><span data-image-dimensions hidden></span></div><label class="picker-canvas-wrap" data-picker-wrap for="color-image-input"><input id="color-image-input" type="file" accept="image/*" data-color-image><span class="picker-empty" data-picker-empty><span class="picker-upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4a2 2 0 0 0 2 2h14v-4"/></svg></span><strong>Choose an image</strong><span>or drag and drop it here</span><small>JPG, PNG, WebP, GIF and browser-supported image formats</small><small class="picker-upload-error" data-picker-error hidden></small></span><span class="picker-loading" data-picker-loading hidden><span class="picker-spinner" aria-hidden="true"></span><strong>Preparing preview…</strong></span><canvas data-picker-canvas aria-label="Uploaded image; click to sample a color" hidden></canvas></label><div class="picker-source-info" data-image-source hidden><span data-source-name></span><span>Shared with the palette extractor</span></div></div>
+            <aside class="picked-color-card"><span class="eyebrow">SELECTED COLOR</span><div class="picked-color-swatch" data-picked-swatch style="background:#7c6af5"></div><strong data-picked-hex>#7C6AF5</strong><span class="color-muted" data-picked-rgb>rgb(124, 106, 245)</span><button class="color-button" type="button" data-copy-picked>Copy HEX</button><button class="color-button secondary" type="button" data-copy-picked-rgb>Copy RGB</button><div class="picked-history-heading">PICKED COLORS <button type="button" data-clear-picked>Clear</button></div><div class="picked-swatches" data-picked-list aria-live="polite"></div></aside>
+        </div>
+    </section>
+    <section class="color-panel" id="color-palette" aria-labelledby="color-palette-title">
+        <div class="color-panel-heading"><div><span class="eyebrow">02 · FIND DOMINANT COLORS</span><h2 id="color-palette-title">Color Palette Extractor</h2><p>Extract a palette from your uploaded image. Image analysis stays in your browser.</p></div></div>
+        <div class="palette-controls"><label>Number of colors <input type="number" min="3" max="16" value="8" data-palette-count></label><label>Color format <select data-palette-format><option value="hex">HEX</option><option value="rgb">RGB</option><option value="hsl">HSL</option></select></label><button class="color-button" type="button" data-extract-palette>Extract palette</button><button class="color-button secondary" type="button" data-export-palette disabled>Export .txt</button></div>
+        <div class="palette-results" data-palette-results aria-live="polite"><span class="color-muted">Upload an image above, then extract its palette.</span></div>
+    </section>
+    <section class="color-panel" id="color-convert" aria-labelledby="color-convert-title">
+        <div class="color-panel-heading"><div><span class="eyebrow">03 · CONVERT COLOR CODES</span><h2 id="color-convert-title">HEX ↔ RGB Converter</h2><p>Enter either format to see HEX, RGB, HSL, and CSS values.</p></div></div>
+        <div class="converter-layout">
+            <div class="converter-inputs"><label class="field-label">HEX<input type="text" value="#7c6af5" maxlength="7" data-hex-input autocomplete="off" spellcheck="false"></label><div class="rgb-inputs"><label class="field-label">R<input type="number" min="0" max="255" value="124" data-rgb-input="r"></label><label class="field-label">G<input type="number" min="0" max="255" value="106" data-rgb-input="g"></label><label class="field-label">B<input type="number" min="0" max="255" value="245" data-rgb-input="b"></label></div><label class="field-label color-native-label">Choose a color<input type="color" value="#7c6af5" data-converter-picker></label><p class="field-error" data-converter-error aria-live="polite"></p></div>
+            <div class="converter-preview"><div class="converter-color-block" data-converter-swatch></div><dl class="color-values"><div><dt>HEX</dt><dd><span data-value-hex>#7C6AF5</span><button type="button" data-copy-value="hex">Copy</button></dd></div><div><dt>RGB</dt><dd><span data-value-rgb>rgb(124, 106, 245)</span><button type="button" data-copy-value="rgb">Copy</button></dd></div><div><dt>HSL</dt><dd><span data-value-hsl>hsl(248, 87%, 69%)</span><button type="button" data-copy-value="hsl">Copy</button></dd></div><div><dt>CSS</dt><dd><span data-value-css>color: #7c6af5;</span><button type="button" data-copy-value="css">Copy</button></dd></div></dl></div>
+        </div>
+    </section>
+    <section class="color-panel" id="color-contrast" aria-labelledby="color-contrast-title">
+        <div class="color-panel-heading"><div><span class="eyebrow">04 · CHECK ACCESSIBILITY</span><h2 id="color-contrast-title">Color Contrast Checker</h2><p>Check WCAG AA and AAA contrast for normal and large text.</p></div></div>
+        <div class="contrast-inputs"><label class="field-label">Foreground (text)<span class="color-input-row"><input type="color" value="#ffffff" data-contrast-picker="fg"><input type="text" value="#ffffff" maxlength="7" data-contrast-hex="fg" spellcheck="false"></span></label><label class="field-label">Background<span class="color-input-row"><input type="color" value="#7c6af5" data-contrast-picker="bg"><input type="text" value="#7c6af5" maxlength="7" data-contrast-hex="bg" spellcheck="false"></span></label></div>
+        <div class="contrast-preview" data-contrast-preview><h3>Sample Heading Text</h3><p>This is body text at normal size to test readability of your color combination.</p></div>
+        <div class="contrast-results"><div class="contrast-ratio"><strong data-contrast-ratio>4.01:1</strong><span>Contrast ratio</span></div><div class="contrast-badges"><div><span>WCAG AA · Normal text</span><strong data-contrast-check="aa-normal">Fail</strong></div><div><span>WCAG AA · Large text</span><strong data-contrast-check="aa-large">Pass</strong></div><div><span>WCAG AAA · Normal text</span><strong data-contrast-check="aaa-normal">Fail</strong></div><div><span>WCAG AAA · Large text</span><strong data-contrast-check="aaa-large">Fail</strong></div></div></div>
+        <div class="contrast-presets"><strong>Quick presets</strong><div>
+            <button type="button" data-preset="#ffffff|#000000">White / Black</button><button type="button" data-preset="#000000|#ffffff">Black / White</button><button type="button" data-preset="#ffffff|#0057b8">White / Blue</button><button type="button" data-preset="#000000|#ffdd00">Black / Yellow</button><button type="button" data-preset="#ffffff|#cc3344">White / Red</button><button type="button" data-preset="#ffffff|#6650d8">White / Purple</button><button type="button" data-preset="#073b2a|#b5e85d">Dark / Green</button><button type="button" data-preset="#ffffff|#292929">White / Dark</button></div></div>
+    </section>
+    <p class="color-local-note">All color calculations and image analysis happen locally in your browser.</p>
+</main>
+<script defer src="/static/js/color-converter.js?v=5"></script>
+
+
+<footer class="site-footer">
+    <div class="wrap site-footer-inner">
+        <div class="site-footer-top">
+            <section class="site-footer-brand">
+                <a class="site-footer-logo" href="/">
+                    <svg class="site-footer-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="4.5" y="9" width="25" height="21" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 25.5 14.5 19l4 4 3.5-3.5 4.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.5" cy="14.5" r="2.3" fill="currentColor"/><path d="M11 5.5h19a2 2 0 0 1 2 2v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span class="site-footer-wordmark">PixaShare</span>
+                </a>
+            </section>
+        </div>
+        <section class="site-footer-tool-directory" aria-labelledby="footer-tools-title">
+            <h2 id="footer-tools-title">Image tools</h2>
+            <div class="site-footer-tool-groups">
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-edit">Edit</a></h3>
+                    <ul><li><a href="/adjust-image/">Adjust Image</a></li><li><a href="/sharpen-image/">Sharpen Image</a></li><li><a href="/blur-image/">Blur Image</a></li><li><a href="/photo-to-sketch/">Photo to Sketch</a></li><li><a href="/grayscale-image/">Grayscale / Black &amp; White</a></li><li><a href="/ascii-art-converter/">ASCII Art Converter</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-transform">Transform</a></h3>
+                    <ul><li><a href="/resize-image/">Resize Image</a></li><li><a href="/crop-image/">Crop Image</a></li><li><a href="/circle-crop/">Circle Crop</a></li><li><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a></li><li><a href="/collage-maker/">Collage Maker</a></li><li><a href="/add-watermark/">Add Watermark</a></li><li><a href="/add-border/">Add Border</a></li><li><a href="/add-border-frame/">Add Border Frame</a></li><li><a href="/text-overlay/">Text Overlay</a></li><li><a href="/image-annotator/">Image Annotator</a></li><li><a href="/favicon-generator/">Favicon Generator</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-optimize">Optimize</a></h3>
+                    <ul><li><a href="/compress-image/">Image Compressor</a></li><li><a href="/remove-background/">Remove Background</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-documents">Documents</a></h3>
+                    <ul><li><a href="/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf-to-image/">PDF to Image</a></li><li><a href="/extract-images-from-pdf/">Extract Images from PDF</a></li><li><a href="/docs-tool-jpg/">Docs Tool JPG</a></li><li><a href="/docs-to-png/">Docs to PNG</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-metadata">Metadata</a></h3>
+                    <ul><li><a href="/exif-viewer/">EXIF Viewer</a></li><li><a href="/exif-remover/">EXIF Remover</a></li><li><a href="/image-to-base64/">Image to Base64</a></li><li><a href="/image-steganography/">Image Steganography</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-color">Color</a></h3>
+                    <ul><li><a href="/color-converter/">Color Converter</a></li></ul>
+                </section>
+                
+                <nav class="site-footer-tool-group site-footer-policy-links" aria-label="Policies">
+                    <h3>Information</h3>
+                    <ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
+                </nav>
+            </div>
+        </section>
+        <div class="site-footer-bottom"><span>&copy; 2026 PixaShare</span></div>
+    </div>
+</footer>
+
+<div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+<script src="/static/js/theme-toggle.js?v=2"></script>
+<script src="/static/js/nav-category-menus.js?v=2" defer></script>
+<script src="/static/js/upload-limits.js?v=1"></script>
+
+</body>
+</html>
+

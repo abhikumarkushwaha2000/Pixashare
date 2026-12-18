@@ -1,0 +1,8 @@
+.home-tool-favicon{--tool-accent:var(--accent)}
+.home-favicon-visual{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:20px;width:270px;height:150px}
+.home-favicon-star{display:grid;place-items:center;width:100px;height:100px;border:1px solid color-mix(in srgb,var(--tool-accent) 40%,var(--border));border-radius:27px;background:linear-gradient(145deg,color-mix(in srgb,var(--tool-accent) 24%,var(--surface)),var(--surface));box-shadow:0 16px 34px rgba(0,0,0,.22);color:var(--tool-accent);font-size:67px;line-height:1;text-shadow:0 5px 20px color-mix(in srgb,var(--tool-accent) 30%,transparent);transition:transform .22s ease}
+.home-favicon-sizes{display:grid;grid-template-columns:repeat(2,42px);gap:8px}
+.home-favicon-sizes i{display:grid;place-items:center;min-height:34px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted);font:700 10px ui-monospace,monospace}
+.home-favicon-sizes i:last-child{color:var(--tool-accent)}
+.home-favicon-visual>small{position:absolute;right:27px;bottom:3px;color:var(--tool-accent);font-size:8px;font-weight:850;letter-spacing:.13em}
+.home-tool-card:hover .home-favicon-star{transform:rotate(-7deg) scale(1.06)}

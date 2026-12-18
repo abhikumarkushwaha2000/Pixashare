@@ -1,0 +1,215 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="vjlzckrDC2tnDEoKC5QK0wNNKeoSRhENfgP0ssdvg0mFCdQ7BXIFoNQFktNrEsTB">
+<script>
+document.documentElement.dataset.initialLoading = "true";
+let initialLoadFallback;
+const clearInitialLoading = () => {
+    delete document.documentElement.dataset.initialLoading;
+    window.clearTimeout(initialLoadFallback);
+};
+document.addEventListener("DOMContentLoaded", clearInitialLoading, { once: true });
+initialLoadFallback = window.setTimeout(clearInitialLoading, 4000);
+window.addEventListener("pageshow", (event) => { if (event.persisted) delete document.documentElement.dataset.initialLoading; });
+</script>
+<style>
+html[data-initial-loading="true"] body::before{content:"";position:fixed;z-index:10001;top:0;right:0;left:0;width:35%;height:3px;background:#4f46e5;box-shadow:0 0 12px #4f46e588;animation:pixa-initial-sweep .95s ease-in-out infinite alternate;pointer-events:none}
+@keyframes pixa-initial-sweep{from{transform:translateX(0) scaleX(.55);transform-origin:left}to{transform:translateX(185%) scaleX(1.1);transform-origin:left}}
+@media(prefers-reduced-motion:reduce){html[data-initial-loading="true"] body::before{width:64%;animation:none}}
+</style>
+<title>Image Steganography · PixaShare</title>
+<link rel="stylesheet" href="/static/css/base.css?v=81">
+<link rel="stylesheet" href="/static/css/mobile-responsive.css?v=1">
+    <link rel="stylesheet" href="/static/css/site-footer.css?v=3">
+<link rel="stylesheet" href="/static/css/category-nav.css?v=3">
+<link rel="stylesheet" href="/static/css/mobile-navigation.css?v=1">
+<link data-page-style rel="stylesheet" href="/static/css/image-steganography.css?v=4"><link rel="stylesheet" href="/static/css/image-steganography-ui.css?v=1"><link rel="stylesheet" href="/static/css/image-upload-prompt-fix.css?v=1">
+<link rel="stylesheet" href="/static/css/tool-button-colors.css?v=1">
+<script>
+(function(){
+    const savedTheme=localStorage.getItem("theme");
+    document.documentElement.dataset.theme=savedTheme||"dark";
+})();
+</script>
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="/">PixaShare</a>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-mobile-nav-toggle>
+        <span class="mobile-nav-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden">Open navigation</span>
+    </button>
+    <nav id="primary-navigation" aria-label="Main navigation">
+        <a href="/" >Home</a>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Edit</summary>
+            <div class="nav-category-menu" aria-label="Edit tools">
+                <a href="/adjust-image/">Adjust Image</a><a href="/sharpen-image/">Sharpen Image</a><a href="/blur-image/">Blur Image</a><a href="/photo-to-sketch/">Photo to Sketch</a><a href="/grayscale-image/">Grayscale / Black &amp; White</a><a href="/ascii-art-converter/">ASCII Art Converter</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Transform</summary>
+            <div class="nav-category-menu" aria-label="Transform tools">
+                <a href="/resize-image/">Resize Image</a><a href="/crop-image/">Crop Image</a><a href="/circle-crop/">Circle Crop</a><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a><a href="/collage-maker/">Collage Maker</a><a href="/add-watermark/">Add Watermark</a><a href="/add-border/">Add Border</a><a href="/add-border-frame/">Add Border Frame</a><a href="/text-overlay/">Text Overlay</a><a href="/image-annotator/">Image Annotator</a><a href="/favicon-generator/">Favicon Generator</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Optimize</summary>
+            <div class="nav-category-menu" aria-label="Optimize tools">
+                <a href="/compress-image/">Image Compressor</a><a href="/remove-background/">Remove Background</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Documents</summary>
+            <div class="nav-category-menu" aria-label="Documents tools">
+                <a href="/image-to-pdf/">Image to PDF</a><a href="/pdf-to-image/">PDF to Image</a><a href="/extract-images-from-pdf/">Extract Images from PDF</a><a href="/docs-tool-jpg/">Docs Tool JPG</a><a href="/docs-to-png/">Docs to PNG</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Metadata</summary>
+            <div class="nav-category-menu" aria-label="Metadata tools">
+                <a href="/exif-viewer/">EXIF Viewer</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-to-base64/">Image to Base64</a><a href="/image-steganography/">Image Steganography</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Color</summary>
+            <div class="nav-category-menu" aria-label="Color tools">
+                <a href="/color-converter/">Color Converter</a>
+            </div>
+        </details>
+        
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true" data-theme-icon>☾</span></button>
+    </nav>
+</header>
+
+<div id="page-messages">
+
+</div>
+
+
+<main class="wrap steg-page" data-steg-tool data-tool-analytics="image-steganography">
+    <header class="steg-heading"><span class="steg-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 8h.01M12 8h.01M17 8h.01M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01M17 16h.01"/></svg></span><div><span class="eyebrow">PIXASHARE · METADATA</span><h1>Image Steganography</h1><p>Hide a private message or file inside an image, then reveal it again when you need it.</p></div></header>
+    <div class="steg-privacy"><span aria-hidden="true">▣</span><p><strong>Processed on your device.</strong> Images and hidden data stay in this browser. Add a passphrase to encrypt the hidden payload.</p></div>
+
+    <nav class="steg-mode-tabs" role="tablist" aria-label="Steganography action">
+        <button type="button" role="tab" id="steg-hide-tab" aria-controls="steg-hide-panel" aria-selected="true" data-steg-mode="hide">Hide data</button>
+        <button type="button" role="tab" id="steg-reveal-tab" aria-controls="steg-reveal-panel" aria-selected="false" data-steg-mode="reveal">Reveal data</button>
+    </nav>
+
+    <section class="steg-mode-panel" id="steg-hide-panel" role="tabpanel" aria-labelledby="steg-hide-tab" data-steg-panel="hide">
+        <div class="steg-workspace">
+            <article class="steg-card">
+                <div class="steg-card-heading"><div><span class="eyebrow">COVER IMAGE</span><h2>Cover image</h2></div><span class="steg-dimensions" data-steg-hide-dimensions hidden></span></div>
+                <label class="steg-dropzone" data-steg-hide-dropzone for="steg-cover-input"><input id="steg-cover-input" type="file" accept="image/*" data-steg-cover><span data-steg-cover-prompt><span class="steg-upload-icon" aria-hidden="true">↑</span><strong>Choose an image</strong><span>or drop it here</span><small>PNG, JPG or WebP · up to 20 MB. The hidden copy downloads as PNG.</small></span><img data-steg-cover-preview alt="Selected cover image preview" hidden></label>
+                <p class="steg-file-name" data-steg-cover-name>No image selected</p>
+                <div class="steg-capacity" data-steg-capacity hidden><span>Estimated payload capacity</span><strong data-steg-capacity-value></strong></div>
+            </article>
+            <aside class="steg-card steg-settings">
+                <span class="eyebrow">SECRET DATA</span><h2>What would you like to hide?</h2>
+                <div class="steg-payload-tabs" role="group" aria-label="Payload type"><button type="button" data-steg-payload="text" aria-pressed="true">Message</button><button type="button" data-steg-payload="file" aria-pressed="false">File + message</button></div>
+                <label class="steg-field" data-steg-message-field for="steg-message"><span data-steg-message-label>Private message</span><textarea id="steg-message" rows="5" maxlength="200000" placeholder="Write the message to hide…" data-steg-message></textarea></label>
+                <label class="steg-file-picker" data-steg-payload-file-field hidden for="steg-payload-file"><span><strong>Choose a file to hide</strong><small data-steg-payload-name>Any file up to the image’s available capacity</small></span><input id="steg-payload-file" type="file" data-steg-payload-file></label>
+                <label class="steg-encrypt-option"><input type="checkbox" data-steg-encrypt><span><strong>Encrypt with a passphrase</strong><small>AES-GCM encryption before hiding the data.</small></span></label>
+                <div class="steg-field" data-steg-password-field hidden><label for="steg-passphrase">Passphrase</label><div class="steg-password-control"><input id="steg-passphrase" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" data-steg-passphrase disabled><button class="steg-password-toggle" type="button" data-steg-show-password aria-label="Show passphrase" aria-pressed="false" disabled>Show</button></div><small>Use at least 8 characters and share it separately with the recipient.</small></div>
+                <button class="steg-button steg-primary" type="button" data-steg-hide-button disabled>Hide data in image</button>
+                <div class="steg-progress-wrap" data-steg-hide-progress-wrap hidden><progress max="100" value="0" data-steg-hide-progress></progress><span data-steg-hide-progress-label></span></div>
+                <p class="steg-status" data-steg-hide-status aria-live="polite">Choose a cover image and message or file.</p>
+            </aside>
+        </div>
+        <section class="steg-card steg-result" data-steg-hidden-result hidden aria-live="polite"><div><span class="eyebrow">READY TO SAVE</span><h2>Your hidden-data image</h2><p>It has the same dimensions and looks the same. Save it as PNG so the hidden data survives.</p></div><img data-steg-hidden-preview alt="Image containing the hidden payload"><div class="steg-result-actions"><a class="steg-button steg-primary" data-steg-download-hidden download="pixashare-hidden-data.png">Download PNG</a><button class="steg-button" type="button" data-steg-hide-again>Hide another item</button></div></section>
+    </section>
+
+    <section class="steg-mode-panel" id="steg-reveal-panel" role="tabpanel" aria-labelledby="steg-reveal-tab" data-steg-panel="reveal" hidden>
+        <div class="steg-workspace steg-reveal-workspace">
+            <article class="steg-card"><div class="steg-card-heading"><div><span class="eyebrow">IMAGE WITH HIDDEN DATA</span><h2>Image to inspect</h2></div><span class="steg-dimensions" data-steg-reveal-dimensions hidden></span></div>
+                <label class="steg-dropzone" data-steg-reveal-dropzone for="steg-reveal-input"><input id="steg-reveal-input" type="file" accept="image/*" data-steg-reveal-file><span data-steg-reveal-prompt><span class="steg-upload-icon" aria-hidden="true">↑</span><strong>Choose the image to inspect</strong><span>or drop it here</span><small>Use the downloaded PNG if the original image was JPEG or WebP.</small></span><img data-steg-reveal-preview alt="Selected image to inspect" hidden></label>
+                <p class="steg-file-name" data-steg-reveal-name>No image selected</p>
+            </article>
+            <aside class="steg-card steg-settings"><span class="eyebrow">RECOVER PAYLOAD</span><h2>Open hidden data</h2>
+                <div class="steg-field"><label for="steg-reveal-passphrase">Passphrase</label><div class="steg-password-control"><input id="steg-reveal-passphrase" type="password" autocomplete="current-password" placeholder="Enter passphrase if required" data-steg-reveal-passphrase><button class="steg-password-toggle" type="button" data-steg-show-reveal-password aria-label="Show passphrase" aria-pressed="false">Show</button></div><small>Only needed if the sender encrypted the payload.</small></div>
+                <button class="steg-button steg-primary" type="button" data-steg-reveal-button disabled>Reveal hidden data</button>
+                <div class="steg-progress-wrap" data-steg-reveal-progress-wrap hidden><progress max="100" value="0" data-steg-reveal-progress></progress><span data-steg-reveal-progress-label></span></div>
+                <p class="steg-status" data-steg-reveal-status aria-live="polite">Choose an image to inspect for hidden data.</p>
+            </aside>
+        </div>
+        <section class="steg-card steg-recovered" data-steg-recovered hidden aria-live="polite"><div class="steg-recovered-heading"><div><span class="eyebrow">RECOVERED DATA</span><h2 data-steg-recovered-title>Hidden message</h2><p data-steg-recovered-details></p></div><button class="steg-button" type="button" data-steg-copy-message hidden>Copy message</button></div><label class="steg-recovered-message-label" data-steg-recovered-message-label hidden for="steg-recovered-message">Message included with the payload</label><textarea id="steg-recovered-message" class="steg-recovered-message" data-steg-recovered-message readonly hidden></textarea><div class="steg-result-actions"><a class="steg-button steg-primary" data-steg-download-file hidden>Download recovered file</a></div></section>
+    </section>
+
+    <aside class="steg-note"><strong>About this format</strong><p>Data is embedded in the least-significant RGB bits. The image keeps its dimensions and appears unchanged to the eye, but is re-encoded as a lossless PNG; EXIF data is not preserved. Avoid editing, resizing or JPEG-compressing the result, as that can destroy hidden data.</p></aside>
+    <section class="steg-steps" aria-label="How image steganography works"><div><b>1</b><span><strong>Choose a cover image</strong><small>Its size sets how much data fits.</small></span></div><div><b>2</b><span><strong>Hide or encrypt your data</strong><small>Use a passphrase for private content.</small></span></div><div><b>3</b><span><strong>Save and share the PNG</strong><small>The recipient can reveal the payload here.</small></span></div></section>
+</main>
+
+
+<footer class="site-footer">
+    <div class="wrap site-footer-inner">
+        <div class="site-footer-top">
+            <section class="site-footer-brand">
+                <a class="site-footer-logo" href="/">
+                    <svg class="site-footer-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="4.5" y="9" width="25" height="21" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 25.5 14.5 19l4 4 3.5-3.5 4.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.5" cy="14.5" r="2.3" fill="currentColor"/><path d="M11 5.5h19a2 2 0 0 1 2 2v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span class="site-footer-wordmark">PixaShare</span>
+                </a>
+            </section>
+        </div>
+        <section class="site-footer-tool-directory" aria-labelledby="footer-tools-title">
+            <h2 id="footer-tools-title">Image tools</h2>
+            <div class="site-footer-tool-groups">
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-edit">Edit</a></h3>
+                    <ul><li><a href="/adjust-image/">Adjust Image</a></li><li><a href="/sharpen-image/">Sharpen Image</a></li><li><a href="/blur-image/">Blur Image</a></li><li><a href="/photo-to-sketch/">Photo to Sketch</a></li><li><a href="/grayscale-image/">Grayscale / Black &amp; White</a></li><li><a href="/ascii-art-converter/">ASCII Art Converter</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-transform">Transform</a></h3>
+                    <ul><li><a href="/resize-image/">Resize Image</a></li><li><a href="/crop-image/">Crop Image</a></li><li><a href="/circle-crop/">Circle Crop</a></li><li><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a></li><li><a href="/collage-maker/">Collage Maker</a></li><li><a href="/add-watermark/">Add Watermark</a></li><li><a href="/add-border/">Add Border</a></li><li><a href="/add-border-frame/">Add Border Frame</a></li><li><a href="/text-overlay/">Text Overlay</a></li><li><a href="/image-annotator/">Image Annotator</a></li><li><a href="/favicon-generator/">Favicon Generator</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-optimize">Optimize</a></h3>
+                    <ul><li><a href="/compress-image/">Image Compressor</a></li><li><a href="/remove-background/">Remove Background</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-documents">Documents</a></h3>
+                    <ul><li><a href="/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf-to-image/">PDF to Image</a></li><li><a href="/extract-images-from-pdf/">Extract Images from PDF</a></li><li><a href="/docs-tool-jpg/">Docs Tool JPG</a></li><li><a href="/docs-to-png/">Docs to PNG</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-metadata">Metadata</a></h3>
+                    <ul><li><a href="/exif-viewer/">EXIF Viewer</a></li><li><a href="/exif-remover/">EXIF Remover</a></li><li><a href="/image-to-base64/">Image to Base64</a></li><li><a href="/image-steganography/">Image Steganography</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-color">Color</a></h3>
+                    <ul><li><a href="/color-converter/">Color Converter</a></li></ul>
+                </section>
+                
+                <nav class="site-footer-tool-group site-footer-policy-links" aria-label="Policies">
+                    <h3>Information</h3>
+                    <ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
+                </nav>
+            </div>
+        </section>
+        <div class="site-footer-bottom"><span>&copy; 2026 PixaShare</span></div>
+    </div>
+</footer>
+
+<div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+<script src="/static/js/theme-toggle.js?v=2"></script>
+<script src="/static/js/nav-category-menus.js?v=2" defer></script>
+<script src="/static/js/upload-limits.js?v=1"></script>
+<script src="/static/js/image-steganography.js?v=2" data-page-script></script>
+</body>
+</html>
+

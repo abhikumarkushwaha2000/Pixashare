@@ -1,0 +1,14 @@
+.navbar nav .nav-category-dropdown{position:relative;flex:none}
+.navbar nav .nav-category-dropdown>summary{display:inline-flex;min-height:40px;align-items:center;padding:9px 11px;border-radius:10px;color:var(--muted);font-weight:620;list-style:none;cursor:pointer;user-select:none;transition:transform .16s ease,background .16s ease,color .16s ease}
+.navbar nav .nav-category-dropdown>summary::-webkit-details-marker{display:none}
+.navbar nav .nav-category-dropdown>summary:hover,.navbar nav .nav-category-dropdown[open]>summary,.navbar nav .nav-category-dropdown:focus-within>summary{background:var(--surface-soft);color:var(--fg)}
+@media(hover:hover){.navbar nav .nav-category-dropdown>summary:hover{transform:translateY(-1px)}}
+.nav-category-menu{position:absolute;top:100%;left:0;z-index:45;display:none;width:max-content;min-width:210px;max-width:min(320px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;padding:7px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.nav-category-dropdown[open]>.nav-category-menu{display:grid}
+@media(hover:hover){.nav-category-dropdown:hover>.nav-category-menu{display:grid}}
+.navbar nav .nav-category-menu>a{display:block;min-height:38px;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.navbar nav .nav-category-menu>a:hover,.navbar nav .nav-category-menu>a:focus-visible{background:var(--accent-soft);color:var(--accent)}
+.theme-toggle{width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--surface-soft);color:var(--fg)}
+.theme-toggle:hover{background:var(--accent-soft);color:var(--accent)}
+.theme-toggle [data-theme-icon]{font-size:16px;line-height:1}
+@media(max-width:760px){.navbar{align-items:flex-start;gap:10px}.navbar nav{justify-content:flex-end;gap:3px}.navbar nav .nav-category-dropdown>summary{padding:8px 7px;font-size:13px}.nav-category-menu{left:auto;right:0}.navbar nav .theme-toggle{flex:none}}

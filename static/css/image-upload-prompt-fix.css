@@ -1,0 +1,20 @@
+/* Keep upload instructions hidden after the existing upload handlers switch to preview mode. */
+.ascii-dropzone [data-ascii-prompt][hidden],
+.steg-dropzone > [data-steg-cover-prompt][hidden],
+.steg-dropzone > [data-steg-reveal-prompt][hidden] {
+    display: none;
+}
+
+.ascii-dropzone.has-image [data-ascii-prompt] {
+    display: none;
+}
+
+.ascii-dropzone.has-image {
+    border-color: transparent;
+    background: transparent;
+}
+
+.ascii-dropzone.has-image:hover {
+    border-color: transparent;
+    background: transparent;
+}

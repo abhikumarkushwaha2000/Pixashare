@@ -1,0 +1,46 @@
+/* Keep primary actions on image tools aligned with the shared site accent. */
+:is(
+    .blur-download-button,
+    .circle-export-button,
+    .docx-png-download-all,
+    .docx-png-save,
+    .docx-jpg-download-all,
+    .docx-jpg-save,
+    .color-upload-button,
+    .color-button:not(.secondary),
+    .color-values button,
+    .er-primary,
+    .er-download,
+    .exif-strip-button,
+    .exif-clean-download,
+    .annotator-download,
+    .remove-bg-download,
+    .sharpen-download-button
+) {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: #fff !important;
+}
+
+:is(
+    .blur-download-button,
+    .circle-export-button,
+    .docx-png-download-all,
+    .docx-png-save,
+    .docx-jpg-download-all,
+    .docx-jpg-save,
+    .color-upload-button,
+    .color-button:not(.secondary),
+    .color-values button,
+    .er-primary,
+    .er-download,
+    .exif-strip-button,
+    .exif-clean-download,
+    .annotator-download,
+    .remove-bg-download,
+    .sharpen-download-button
+):not(:disabled):hover {
+    background: var(--accent-hover) !important;
+    border-color: var(--accent-hover) !important;
+    color: #fff !important;
+}

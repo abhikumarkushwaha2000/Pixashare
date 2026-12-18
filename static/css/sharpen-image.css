@@ -1,0 +1,90 @@
+.sharpen-page{max-width:1120px;padding-top:35px;padding-bottom:60px}
+.sharpen-page [hidden]{display:none!important}
+.sharpen-heading{display:flex;align-items:center;gap:16px;margin:0 0 25px}
+.sharpen-mark{display:grid;width:48px;height:48px;flex:none;place-items:center;border:1px solid color-mix(in srgb,#c5f45b 38%,var(--border));border-radius:15px;background:color-mix(in srgb,#c5f45b 12%,var(--surface));color:#a4d23b}
+.sharpen-mark svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sharpen-heading h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4vw,36px);letter-spacing:-.045em;line-height:1.15}
+.sharpen-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.sharpen-workspace{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,.92fr);gap:20px;align-items:stretch}
+.sharpen-preview-panel,.sharpen-settings-panel{min-width:0;padding:18px;border:1px solid var(--border);border-radius:19px;background:var(--surface);box-shadow:var(--shadow)}
+.sharpen-preview-panel{display:flex;min-height:420px;flex-direction:column;gap:12px}
+.sharpen-panel-label{display:flex;justify-content:space-between;gap:12px;padding:0 2px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.09em}
+.sharpen-panel-label span+span{font-weight:500;letter-spacing:0}
+.sharpen-dropzone{position:relative;display:grid;flex:1;min-height:340px;padding:12px;place-items:center;overflow:hidden;border:1px dashed color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:14px;background-color:var(--surface-soft);background-image:linear-gradient(45deg,color-mix(in srgb,var(--border) 68%,transparent) 25%,transparent 25%),linear-gradient(-45deg,color-mix(in srgb,var(--border) 68%,transparent) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,color-mix(in srgb,var(--border) 68%,transparent) 75%),linear-gradient(-45deg,transparent 75%,color-mix(in srgb,var(--border) 68%,transparent) 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;cursor:pointer;transition:border-color .18s ease}
+.sharpen-dropzone:hover,.sharpen-dropzone.is-dragging{border-color:var(--accent)}
+.sharpen-dropzone:focus-within{outline:3px solid color-mix(in srgb,var(--accent) 38%,transparent);outline-offset:3px}
+.sharpen-dropzone input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sharpen-empty-state{display:grid;justify-items:center;gap:8px;padding:24px;color:var(--muted);text-align:center;font-size:13px}
+.sharpen-empty-state strong{color:var(--fg);font-size:15px}
+.sharpen-empty-state small{max-width:340px;font-size:10px}
+.sharpen-upload-icon{display:grid;width:52px;height:52px;margin-bottom:3px;place-items:center;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--accent)}
+.sharpen-upload-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sharpen-preview-image{display:block;width:auto;height:auto;max-width:100%;max-height:calc(70vh - 100px);object-fit:contain;border-radius:9px;box-shadow:0 10px 30px #0002}
+.sharpen-source-info{display:flex;justify-content:space-between;gap:12px;padding:0 2px;color:var(--muted);font-size:10px}
+.sharpen-source-info span:first-child{overflow:hidden;color:var(--fg);text-overflow:ellipsis;white-space:nowrap}
+.sharpen-settings-panel{display:flex;flex-direction:column;gap:20px;padding:22px}
+.sharpen-amount-field{display:grid;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.07em}
+.sharpen-amount-field>span{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sharpen-amount-field strong{font-size:10px}
+.sharpen-amount-field output{min-width:43px;padding:4px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);color:var(--fg);font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:0}
+.sharpen-amount-field>input{width:100%;height:7px;margin:4px 0;padding:0;border:0;border-radius:999px;appearance:none;background:linear-gradient(90deg,color-mix(in srgb,#c5f45b 40%,var(--surface-soft)),#c5f45b);accent-color:#c5f45b;cursor:pointer}
+.sharpen-amount-field>input::-webkit-slider-thumb{width:18px;height:18px;border:3px solid var(--surface);border-radius:50%;appearance:none;background:#c5f45b;box-shadow:0 1px 7px color-mix(in srgb,var(--fg) 25%,transparent)}
+.sharpen-amount-field>input::-moz-range-thumb{width:13px;height:13px;border:3px solid var(--surface);border-radius:50%;background:#c5f45b;box-shadow:0 1px 7px color-mix(in srgb,var(--fg) 25%,transparent)}
+.sharpen-format-field{min-width:0;margin:0;padding:0;border:0}
+.sharpen-format-field legend{margin-bottom:9px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.08em}
+.sharpen-format-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sharpen-format-options label{position:relative;cursor:pointer}
+.sharpen-format-options input{position:absolute;width:1px;height:1px;opacity:0}
+.sharpen-format-options span{display:grid;min-height:39px;place-items:center;padding:7px;border:1px solid var(--border);border-radius:9px;background:var(--surface-soft);color:var(--muted);font-size:11px;font-weight:650;transition:border-color .16s ease,background .16s ease,color .16s ease}
+.sharpen-format-options input:checked+span{border-color:#9c7cf7;background:color-mix(in srgb,#9c7cf7 12%,var(--surface));color:var(--fg)}
+.sharpen-format-options input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--accent) 40%,transparent);outline-offset:2px}
+.sharpen-download-button{width:100%;min-height:46px;margin-top:1px;border-radius:999px;background:#c5f45b;color:#17200a;font-size:13px;font-weight:800}
+.sharpen-download-button:hover:not(:disabled){background:#b5e74b;color:#17200a}
+.sharpen-download-button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.sharpen-download-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sharpen-upload-new{width:100%;min-height:40px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);font-size:12px;cursor:pointer}
+.sharpen-upload-new:hover:not(:disabled){border-color:var(--accent);color:var(--fg)}
+.sharpen-upload-new:disabled{opacity:.55;cursor:not-allowed}
+.sharpen-message{min-height:17px;margin:-7px 0 0;color:var(--muted);font-size:10px;text-align:center}
+.sharpen-message.is-error{color:var(--danger,#d74b4b)}
+.sharpen-privacy-note{margin:auto 0 0;color:var(--muted);font-size:10px;line-height:1.5;text-align:center}
+.sharpen-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;padding:15px 20px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.sharpen-steps>div{display:flex;align-items:center;gap:10px;min-width:0}
+.sharpen-steps>div>span{display:grid;width:25px;height:25px;flex:none;place-items:center;border-radius:50%;background:#c5f45b;color:#18200c;font-size:11px;font-weight:850}
+.sharpen-steps p{display:grid;gap:4px;margin:0}
+.sharpen-steps strong{font-size:12px}
+.sharpen-steps small{color:var(--muted);font-size:10px}
+.sharpen-page .tool-how-to{margin-top:20px;padding:18px 21px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.sharpen-page .tool-how-to h2{margin:0 0 10px;font-size:15px}
+.sharpen-page .tool-how-to ol{display:grid;gap:6px;margin:0;padding-left:20px;color:var(--muted);font-size:12px;line-height:1.6}
+.sharpen-page .tool-how-to strong{color:var(--fg)}
+@media(max-width:850px){.sharpen-workspace{grid-template-columns:minmax(0,1.45fr) minmax(260px,.9fr);gap:14px}.sharpen-preview-panel{min-height:380px}.sharpen-dropzone{min-height:300px}.sharpen-settings-panel{gap:17px;padding:18px}}
+@media(max-width:680px){.sharpen-page{padding-top:24px}.sharpen-heading{margin-bottom:18px}.sharpen-workspace{grid-template-columns:1fr}.sharpen-preview-panel{min-height:330px}.sharpen-dropzone{min-height:250px}.sharpen-preview-image{max-height:55vh}.sharpen-settings-panel{gap:15px}.sharpen-steps{grid-template-columns:1fr;gap:12px;padding:15px 18px}.sharpen-source-info{flex-direction:column;gap:3px}}
+@media(prefers-reduced-motion:reduce){.sharpen-dropzone,.sharpen-format-options span{transition:none}}
+
+.sharpen-preview-tools{display:flex;align-items:center;gap:10px}.sharpen-compare{flex:none;padding:5px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft);color:var(--fg);font-size:10px;font-weight:700;letter-spacing:0;cursor:pointer;transition:border-color .16s ease,background .16s ease,color .16s ease}.sharpen-compare:hover:not(:disabled),.sharpen-compare[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}.sharpen-compare:disabled{opacity:.5;cursor:not-allowed}.sharpen-strength-hint{margin-top:-5px;color:var(--muted);font-size:10px;letter-spacing:0}
+.sharpen-preview-image{max-width:100%;max-height:calc(72vh - 115px)}
+
+/* Match the image compressor's shared workspace, controls and theme colors. */
+.sharpen-page{max-width:1220px}
+.sharpen-heading{gap:17px;margin-bottom:26px}
+.sharpen-mark{width:54px;height:54px;border-color:color-mix(in srgb,var(--accent) 45%,var(--border));border-radius:16px;background:var(--accent-soft);color:var(--accent)}
+.sharpen-heading p{font-size:14px}
+.sharpen-workspace{grid-template-columns:minmax(0,1.75fr) minmax(310px,.9fr);gap:22px}
+.sharpen-preview-panel,.sharpen-settings-panel{padding:20px;border-radius:20px}
+.sharpen-preview-panel{min-height:560px;gap:16px}
+.sharpen-dropzone{min-height:470px;border-color:var(--border);border-radius:15px;background:var(--bg);transition:border-color .18s ease,background .18s ease}
+.sharpen-dropzone:hover,.sharpen-dropzone.is-dragging{border-color:var(--accent);background:var(--accent-soft)}
+.sharpen-empty-state{gap:9px;padding:30px 22px}
+.sharpen-empty-state small{max-width:360px;font-size:11px}
+.sharpen-upload-icon{width:58px;height:58px;border-radius:17px}
+.sharpen-settings-panel{gap:20px;padding:24px}
+.sharpen-amount-field>input{margin:6px 0;background:linear-gradient(90deg,var(--accent-soft),var(--accent));accent-color:var(--accent)}
+.sharpen-amount-field>input::-webkit-slider-thumb,.sharpen-amount-field>input::-moz-range-thumb{background:var(--accent)}
+.sharpen-format-options input:checked+span{border-color:var(--accent);background:var(--accent-soft)}
+.sharpen-download-button{min-height:50px;margin-top:2px;background:var(--accent);color:#fff;font-size:14px}
+.sharpen-download-button:hover:not(:disabled){background:var(--accent-hover);color:#fff}
+.sharpen-upload-new{min-height:46px}
+.sharpen-steps>div>span{background:var(--accent);color:#fff}
+@media(max-width:850px){.sharpen-workspace{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:14px}.sharpen-preview-panel{min-height:500px}.sharpen-settings-panel{padding:18px}}
+@media(max-width:680px){.sharpen-preview-panel{min-height:0}.sharpen-dropzone{min-height:300px}.sharpen-preview-image{max-height:60vh}.sharpen-settings-panel{gap:16px}.sharpen-preview-tools{gap:5px}.sharpen-compare{padding:5px 7px;font-size:9px}.sharpen-panel-label{align-items:center}}

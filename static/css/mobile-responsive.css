@@ -1,0 +1,78 @@
+/* Mobile layout fixes shared by Explore, profiles, blog, and account pages. */
+@media (max-width: 760px) {
+    .grid.fixed-post-grid,
+    .grid.fixed-post-grid.explore-post-grid {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: stretch;
+    }
+
+    .grid.fixed-post-grid > .card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .explore-post-grid .actions,
+    .profile-post-actions {
+        flex-wrap: wrap;
+    }
+
+    .tabs.explore-tabs {
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x;
+    }
+
+    .tabs.explore-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .blog-grid,
+    .profile-blog-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .blog-card-byline,
+    .blog-byline {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .grid.fixed-post-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .explore-hero h1 {
+        font-size: clamp(32px, 9vw, 39px);
+    }
+
+    .explore-search {
+        gap: 7px;
+        padding-left: 10px;
+    }
+
+    .explore-search button {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+
+    .profile-header {
+        padding: 15px;
+    }
+
+    .profile-stats {
+        gap: 14px;
+    }
+
+    .narrow.panel,
+    main.narrow > .panel {
+        padding: 18px;
+    }
+
+    input,
+    textarea,
+    select {
+        max-width: 100%;
+    }
+}

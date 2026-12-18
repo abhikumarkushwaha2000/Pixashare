@@ -1,0 +1,966 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="rabk5DlipANrqWjuSsRhPuvGpzQW4kZEb7FLlL7a3yGJpvLRRkJcdLyyZOfvRves">
+<script>
+document.documentElement.dataset.initialLoading = "true";
+let initialLoadFallback;
+const clearInitialLoading = () => {
+    delete document.documentElement.dataset.initialLoading;
+    window.clearTimeout(initialLoadFallback);
+};
+document.addEventListener("DOMContentLoaded", clearInitialLoading, { once: true });
+initialLoadFallback = window.setTimeout(clearInitialLoading, 4000);
+window.addEventListener("pageshow", (event) => { if (event.persisted) delete document.documentElement.dataset.initialLoading; });
+</script>
+<style>
+html[data-initial-loading="true"] body::before{content:"";position:fixed;z-index:10001;top:0;right:0;left:0;width:35%;height:3px;background:#4f46e5;box-shadow:0 0 12px #4f46e588;animation:pixa-initial-sweep .95s ease-in-out infinite alternate;pointer-events:none}
+@keyframes pixa-initial-sweep{from{transform:translateX(0) scaleX(.55);transform-origin:left}to{transform:translateX(185%) scaleX(1.1);transform-origin:left}}
+@media(prefers-reduced-motion:reduce){html[data-initial-loading="true"] body::before{width:64%;animation:none}}
+</style>
+<title>Home · PixaShare</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/base.css?v=81">
+<link rel="stylesheet" href="/static/css/mobile-responsive.css?v=1">
+    <link rel="stylesheet" href="/static/css/site-footer.css?v=3">
+<link rel="stylesheet" href="/static/css/category-nav.css?v=3">
+<link rel="stylesheet" href="/static/css/mobile-navigation.css?v=1">
+<link data-page-style rel="stylesheet" href="/static/css/home.css?v=31"><link rel="stylesheet" href="/static/css/home-favicon-card.css?v=1"><link rel="stylesheet" href="/static/css/pdf-to-image.css?v=1"><link rel="stylesheet" href="/static/css/docs-tool-jpg.css?v=1"><link rel="stylesheet" href="/static/css/docs-to-png.css?v=1"><link rel="stylesheet" href="/static/css/home-grid-refinements.css?v=2"><link rel="stylesheet" href="/static/css/home-promo-slider.css?v=4">
+<link rel="stylesheet" href="/static/css/tool-button-colors.css?v=1">
+<script>
+(function(){
+    const savedTheme=localStorage.getItem("theme");
+    document.documentElement.dataset.theme=savedTheme||"dark";
+})();
+</script>
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="/">PixaShare</a>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-mobile-nav-toggle>
+        <span class="mobile-nav-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden">Open navigation</span>
+    </button>
+    <nav id="primary-navigation" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Edit</summary>
+            <div class="nav-category-menu" aria-label="Edit tools">
+                <a href="/adjust-image/">Adjust Image</a><a href="/sharpen-image/">Sharpen Image</a><a href="/blur-image/">Blur Image</a><a href="/photo-to-sketch/">Photo to Sketch</a><a href="/grayscale-image/">Grayscale / Black &amp; White</a><a href="/ascii-art-converter/">ASCII Art Converter</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Transform</summary>
+            <div class="nav-category-menu" aria-label="Transform tools">
+                <a href="/resize-image/">Resize Image</a><a href="/crop-image/">Crop Image</a><a href="/circle-crop/">Circle Crop</a><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a><a href="/collage-maker/">Collage Maker</a><a href="/add-watermark/">Add Watermark</a><a href="/add-border/">Add Border</a><a href="/add-border-frame/">Add Border Frame</a><a href="/text-overlay/">Text Overlay</a><a href="/image-annotator/">Image Annotator</a><a href="/favicon-generator/">Favicon Generator</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Optimize</summary>
+            <div class="nav-category-menu" aria-label="Optimize tools">
+                <a href="/compress-image/">Image Compressor</a><a href="/remove-background/">Remove Background</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Documents</summary>
+            <div class="nav-category-menu" aria-label="Documents tools">
+                <a href="/image-to-pdf/">Image to PDF</a><a href="/pdf-to-image/">PDF to Image</a><a href="/extract-images-from-pdf/">Extract Images from PDF</a><a href="/docs-tool-jpg/">Docs Tool JPG</a><a href="/docs-to-png/">Docs to PNG</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Metadata</summary>
+            <div class="nav-category-menu" aria-label="Metadata tools">
+                <a href="/exif-viewer/">EXIF Viewer</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-to-base64/">Image to Base64</a><a href="/image-steganography/">Image Steganography</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Color</summary>
+            <div class="nav-category-menu" aria-label="Color tools">
+                <a href="/color-converter/">Color Converter</a>
+            </div>
+        </details>
+        
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true" data-theme-icon>☾</span></button>
+    </nav>
+</header>
+
+<div id="page-messages">
+
+</div>
+
+
+<main class="wrap home-page">
+    <section class="home-promo-slider" data-home-promo-slider aria-label="Discover PixaShare tools" aria-roledescription="carousel">
+        <div class="home-promo-track">
+            <article class="home-promo-slide home-promo-overview is-active" data-promo-slide aria-hidden="false">
+                <div class="home-promo-copy"><span class="home-promo-eyebrow">PIXASHARE · IMAGE WORKFLOW</span><h1>Everyday image work,<br><em>all in one place.</em></h1><p>Edit, transform, optimize and prepare images and documents with simple tools. No account required.</p><a class="home-promo-cta" href="#image-tools">Explore all tools <span aria-hidden="true">↘</span></a><div class="home-promo-feature-tags"><span>Edit</span><span>Transform</span><span>Optimize</span><span>Documents</span><span>Metadata</span><span>Color</span></div></div>
+                <div class="home-promo-art" aria-hidden="true"><div class="promo-orbit promo-orbit-one"></div><div class="promo-orbit promo-orbit-two"></div><div class="promo-main-frame"><div class="promo-landscape"><i></i><b></b><em></em><span></span></div><div class="promo-scan-line"></div></div><div class="promo-float-card promo-card-edit">✦ &nbsp; EDIT PHOTOS</div><div class="promo-float-card promo-card-convert">⇄ &nbsp; CONVERT</div><div class="promo-float-card promo-card-ready">✓ &nbsp; READY TO SHARE</div><span class="promo-spark promo-spark-one">✦</span><span class="promo-spark promo-spark-two">✧</span></div>
+            </article>
+            
+            <article class="home-promo-slide home-promo-tools" data-promo-slide aria-hidden="true">
+                <div class="home-promo-tools-heading"><div><span class="home-promo-eyebrow">EXPLORE THE TOOLKIT · EDIT</span><h2>Make every image feel right</h2><p>Adjust color, add detail, soften or create a new style.</p></div><span class="home-promo-count">04 TOOLS</span></div>
+                <div class="home-promo-tool-grid"><a class="home-tool-card home-tool-adjust" href="/adjust-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FINE-TUNE EVERY TONE</span>
+        
+        <span class="home-adjust-visual"><span class="home-adjust-photo"><i></i><b></b><em></em></span><span class="home-adjust-slider"><i></i><b></b></span><span class="home-adjust-slider adjust-slider-two"><i></i><b></b></span><span class="home-adjust-slider adjust-slider-three"><i></i><b></b></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FINE-TUNE EVERY TONE</span><h3>Adjust Image</h3><p>Fine-tune brightness, contrast, saturation, hue and sepia.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-sharpen" href="/sharpen-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">BRING OUT THE DETAILS</span>
+        
+        <span class="home-sharpen-visual"><span class="home-sharpen-photo"><i></i><b></b><em></em><strong></strong></span><span class="home-sharpen-divider"><i>↔</i></span><span class="home-sharpen-badge">DETAIL +</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">BRING OUT THE DETAILS</span><h3>Sharpen Image</h3><p>Bring out fine details with adjustable image sharpness.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-blur" href="/blur-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">SOFTEN THE DETAILS</span>
+        
+        <span class="home-blur-visual"><span class="home-blur-photo"><i></i><b></b><em></em></span><span class="home-blur-patch"></span><span class="home-blur-brush">✦</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 8c3-4 6 4 9 0s6 4 9 0M3 15c3-4 6 4 9 0s6 4 9 0"/><path d="M5 20h14"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">SOFTEN THE DETAILS</span><h3>Blur Image</h3><p>Soften the whole image or brush blur onto selected areas.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-sketch" href="/photo-to-sketch/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">MAKE IT ART</span>
+        
+        <span class="home-sketch-visual"><i></i><b></b><em></em><small>✎</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m4 16 10-10 5 5L9 21H4v-5Z"/><path d="m12 8 5 5M3 21h18M6 3l.7 1.7L8.5 5.5l-1.8.8L6 8l-.7-1.7-1.8-.8 1.8-.8L6 3Z"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">MAKE IT ART</span><h3>Photo to Sketch</h3><p>Turn a photo into a sketch, cartoon, embossed or classic tone image.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+</div>
+                <a class="home-promo-more" href="#image-tools-edit">Browse Edit tools <span aria-hidden="true">↘</span></a>
+            </article>
+            
+            <article class="home-promo-slide home-promo-tools" data-promo-slide aria-hidden="true">
+                <div class="home-promo-tools-heading"><div><span class="home-promo-eyebrow">EXPLORE THE TOOLKIT · TRANSFORM</span><h2>Shape images your way</h2><p>Resize, crop, rotate, frame and build image layouts.</p></div><span class="home-promo-count">04 TOOLS</span></div>
+                <div class="home-promo-tool-grid"><a class="home-tool-card home-tool-resize" href="/resize-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FIND YOUR FRAME</span>
+        
+        <span class="home-resize-frame"><span class="home-resize-corner top-left"></span><span class="home-resize-corner top-right"></span><span class="home-resize-corner bottom-left"></span><span class="home-resize-corner bottom-right"></span>1200 × 800<small> px</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3M8 8v3m8 5h-3m3 0v-3M8 8l4 4m4 4-4-4"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FIND YOUR FRAME</span><h3>Resize Image</h3><p>Set exact pixel dimensions or resize by percentage.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-crop" href="/crop-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FRAME THE MOMENT</span>
+        
+        <span class="home-crop-visual"><span class="home-crop-photo"><i></i><b></b><em></em></span><span class="home-crop-box"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 3v12a3 3 0 0 0 3 3h12M3 6h12a3 3 0 0 1 3 3v12"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FRAME THE MOMENT</span><h3>Crop Image</h3><p>Draw and resize a crop area with freeform or locked aspect ratios.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-circle" href="/circle-crop/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">A PERFECT ROUND FRAME</span>
+        
+        <span class="home-circle-visual"><span class="home-circle-photo"><i></i><b></b><em></em></span><span class="home-circle-outline"></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4v16"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">A PERFECT ROUND FRAME</span><h3>Circle Crop</h3><p>Frame any image into a circle and export it your way.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-rotate" href="/rotate-flip-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">TURN IT, FLIP IT</span>
+        
+        <span class="home-rotate-visual"><span class="home-rotate-photo"><i></i><b></b></span><span class="home-rotate-arrows">↻<small>↔</small></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 8a8 8 0 0 1 14-3l2 2M20 4v3h-3M20 16a8 8 0 0 1-14 3l-2-2m0 3v-3h3"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">TURN IT, FLIP IT</span><h3>Rotate &amp; Flip Image</h3><p>Rotate by any angle or flip horizontally and vertically.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+</div>
+                <a class="home-promo-more" href="#image-tools-transform">Browse Transform tools <span aria-hidden="true">↘</span></a>
+            </article>
+            
+            <article class="home-promo-slide home-promo-tools" data-promo-slide aria-hidden="true">
+                <div class="home-promo-tools-heading"><div><span class="home-promo-eyebrow">EXPLORE THE TOOLKIT · OPTIMIZE</span><h2>Lighter files, clean results</h2><p>Compress images and remove backgrounds for sharing.</p></div><span class="home-promo-count">04 TOOLS</span></div>
+                <div class="home-promo-tool-grid"><a class="home-tool-card home-tool-compress" href="/compress-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">LIGHTER, READY TO SHARE</span>
+        
+        <span class="home-compress-visual"><span class="home-compress-file">JPG</span><span class="home-compress-lines"><i></i><i></i><i></i></span><span class="home-compress-down">↓</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 8h14v11H5zM8 5h8M9 11h6m-6 4h4"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">LIGHTER, READY TO SHARE</span><h3>Image Compressor</h3><p>Reduce file size and compare your estimated savings.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-background" href="/remove-background/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">CLEAN CUTOUTS</span>
+        
+        <span class="home-cutout-visual"><span class="home-checker-pattern"></span><span class="home-cutout-person"><i></i><b></b></span><span class="home-cutout-spark">✦</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m4 5 16 14M4 19 20 5"/><path d="M8 9 5 6m11 9 3 3M8 15l-3 3m11-9 3-3"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">CLEAN CUTOUTS</span><h3>Remove Background</h3><p>Make solid-color backgrounds transparent in your browser.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-adjust" href="/adjust-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FINE-TUNE EVERY TONE</span>
+        
+        <span class="home-adjust-visual"><span class="home-adjust-photo"><i></i><b></b><em></em></span><span class="home-adjust-slider"><i></i><b></b></span><span class="home-adjust-slider adjust-slider-two"><i></i><b></b></span><span class="home-adjust-slider adjust-slider-three"><i></i><b></b></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FINE-TUNE EVERY TONE</span><h3>Adjust Image</h3><p>Fine-tune brightness, contrast, saturation, hue and sepia.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-sharpen" href="/sharpen-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">BRING OUT THE DETAILS</span>
+        
+        <span class="home-sharpen-visual"><span class="home-sharpen-photo"><i></i><b></b><em></em><strong></strong></span><span class="home-sharpen-divider"><i>↔</i></span><span class="home-sharpen-badge">DETAIL +</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">BRING OUT THE DETAILS</span><h3>Sharpen Image</h3><p>Bring out fine details with adjustable image sharpness.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+</div>
+                <a class="home-promo-more" href="#image-tools-optimize">Browse Optimize tools <span aria-hidden="true">↘</span></a>
+            </article>
+            
+            <article class="home-promo-slide home-promo-tools" data-promo-slide aria-hidden="true">
+                <div class="home-promo-tools-heading"><div><span class="home-promo-eyebrow">EXPLORE THE TOOLKIT · DOCUMENTS</span><h2>Images and documents, together</h2><p>Convert PDFs and document pages to useful image formats.</p></div><span class="home-promo-count">04 TOOLS</span></div>
+                <div class="home-promo-tool-grid"><a class="home-tool-card home-tool-pdf" href="/image-to-pdf/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">PAGES, READY TO SHARE</span>
+        
+        <span class="home-pdf-visual"><i></i><b></b><em></em><small>PDF</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h8m-8 3h8m-8 3h6"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">PAGES, READY TO SHARE</span><h3>Image to PDF</h3><p>Combine photos into a PDF with flexible page size and image fit.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-pdf-image" href="/pdf-to-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">EVERY PAGE, AN IMAGE</span>
+        
+        <span class="home-pdf-image-visual"><span class="home-pdf-image-sheet"><i></i><i></i><i></i></span><span class="home-pdf-image-arrow">→</span><span class="home-pdf-image-thumbs"><i></i><i></i><i></i></span><small>JPG · PNG</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h5m-5 3h4"/><path d="M16 13v6m-2-2 2 2 2-2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">EVERY PAGE, AN IMAGE</span><h3>PDF to Image</h3><p>Turn each page of a PDF into a clear JPG or PNG image.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-pdf-image" href="/extract-images-from-pdf/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">PDF PAGES, EXTRACTED</span>
+        
+        <span class="home-pdf-image-visual"><span class="home-pdf-image-sheet"><i></i><i></i><i></i></span><span class="home-pdf-image-arrow">→</span><span class="home-pdf-image-thumbs"><i></i><i></i><i></i></span><small>JPG · PNG</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h6M9 15h4"/><path d="M16 14v5m-2-2 2 2 2-2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">PDF PAGES, EXTRACTED</span><h3>Extract Images from PDF</h3><p>Extract each PDF page as a separate JPG or PNG image.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-docx-jpg" href="/docs-tool-jpg/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">DOCUMENTS, AS IMAGES</span>
+        
+        <span class="home-docx-jpg-visual"><span class="home-docx-page"><i></i><i></i><i></i><i></i><b>DOCX</b></span><span class="home-docx-arrow">→</span><span class="home-docx-thumb"><i></i><i></i><i></i><small>JPG</small></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h8M9 15h8M9 18h5"/><path d="M17 14v6"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">DOCUMENTS, AS IMAGES</span><h3>Docs Tool JPG</h3><p>Turn Word document pages into JPG images, right in your browser.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+</div>
+                <a class="home-promo-more" href="#image-tools-documents">Browse Documents tools <span aria-hidden="true">↘</span></a>
+            </article>
+            
+            <article class="home-promo-slide home-promo-tools" data-promo-slide aria-hidden="true">
+                <div class="home-promo-tools-heading"><div><span class="home-promo-eyebrow">EXPLORE THE TOOLKIT · METADATA</span><h2>Know what is inside your image</h2><p>Inspect, clean and convert image data with handy utilities.</p></div><span class="home-promo-count">04 TOOLS</span></div>
+                <div class="home-promo-tool-grid"><a class="home-tool-card home-tool-metadata" href="/exif-viewer/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">SEE WHAT YOUR PHOTO HOLDS</span>
+        
+        <span class="home-exif-visual"><span class="home-exif-photo"><i></i><b></b></span><span class="home-exif-sheet"><strong>PHOTO DATA</strong><i>CAMERA · DATE</i><i>ISO · LENS</i><i>LOCATION · GPS</i></span><small>EXIF</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 12h7M9 15h7M9 18h4"/><circle cx="4" cy="7" r="1"/><circle cx="4" cy="13" r="1"/><circle cx="4" cy="19" r="1"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">SEE WHAT YOUR PHOTO HOLDS</span><h3>EXIF Viewer</h3><p>Inspect photo details and embedded EXIF camera, capture and GPS metadata privately.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-metadata" href="/exif-remover/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">SHARE WITH PRIVACY</span>
+        
+        <span class="home-exif-visual"><span class="home-exif-photo"><i></i><b></b></span><span class="home-exif-sheet"><strong>PRIVACY CLEAN</strong><i>GPS · REMOVED</i><i>CAMERA · CLEARED</i><i>READY TO SHARE</i></span><small>CLEAN</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13M8 12h3m2 0h3M12 8v2m0 4v2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">SHARE WITH PRIVACY</span><h3>EXIF Remover</h3><p>Remove embedded photo metadata locally before sharing a cleaner copy.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-base64" href="/image-to-base64/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">IMAGE · ENCODED</span>
+        
+        <span class="home-base64-visual"><span class="home-base64-image"><i></i><b></b><em></em></span><span class="home-base64-code">data:image/<strong>base64</strong>,<i>AQID…</i></span><small>ENCODE</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 6h16v12H4z"/><path d="m7 14 3-3 2 2 2-4 3 5M8 21h8M12 18v3"/><path d="m8 9 1.5-1.5L11 9m2 0 1.5-1.5L16 9"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">IMAGE · ENCODED</span><h3>Image to Base64</h3><p>Convert an image into a copyable Data URL or raw Base64 string.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-steganography" href="/image-steganography/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">HIDE A MESSAGE IN PLAIN SIGHT</span>
+        
+        <span class="home-steganography-visual"><span class="home-steganography-picture"><i></i><b></b><em></em></span><span class="home-steganography-lock">•••</span><small>HIDDEN</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h.01M7 17h.01M11 17h.01M15 17h.01"/><path d="M18 4v4"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">HIDE A MESSAGE IN PLAIN SIGHT</span><h3>Image Steganography</h3><p>Hide a message or file in an image and recover it privately.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+</div>
+                <a class="home-promo-more" href="#image-tools-metadata">Browse Metadata tools <span aria-hidden="true">↘</span></a>
+            </article>
+            
+            <article class="home-promo-slide home-promo-tools" data-promo-slide aria-hidden="true">
+                <div class="home-promo-tools-heading"><div><span class="home-promo-eyebrow">EXPLORE THE TOOLKIT · COLOR</span><h2>Find the right color</h2><p>Pick colors, build palettes and convert common color values.</p></div><span class="home-promo-count">04 TOOLS</span></div>
+                <div class="home-promo-tool-grid"><a class="home-tool-card home-tool-color" href="/color-converter/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">PICK · CONVERT · CHECK</span>
+        
+        <span class="home-color-visual"><i></i><i></i><i></i><i></i><i></i><b>HEX ↔ RGB</b></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="8" r="1.2"/><circle cx="8" cy="16" r="1.2"/><circle cx="16" cy="16" r="1.2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">PICK · CONVERT · CHECK</span><h3>Color Converter</h3><p>Pick colors from images, build palettes, convert HEX and RGB, and check contrast.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-adjust" href="/adjust-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FINE-TUNE EVERY TONE</span>
+        
+        <span class="home-adjust-visual"><span class="home-adjust-photo"><i></i><b></b><em></em></span><span class="home-adjust-slider"><i></i><b></b></span><span class="home-adjust-slider adjust-slider-two"><i></i><b></b></span><span class="home-adjust-slider adjust-slider-three"><i></i><b></b></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FINE-TUNE EVERY TONE</span><h3>Adjust Image</h3><p>Fine-tune brightness, contrast, saturation, hue and sepia.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-sharpen" href="/sharpen-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">BRING OUT THE DETAILS</span>
+        
+        <span class="home-sharpen-visual"><span class="home-sharpen-photo"><i></i><b></b><em></em><strong></strong></span><span class="home-sharpen-divider"><i>↔</i></span><span class="home-sharpen-badge">DETAIL +</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">BRING OUT THE DETAILS</span><h3>Sharpen Image</h3><p>Bring out fine details with adjustable image sharpness.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-blur" href="/blur-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">SOFTEN THE DETAILS</span>
+        
+        <span class="home-blur-visual"><span class="home-blur-photo"><i></i><b></b><em></em></span><span class="home-blur-patch"></span><span class="home-blur-brush">✦</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 8c3-4 6 4 9 0s6 4 9 0M3 15c3-4 6 4 9 0s6 4 9 0"/><path d="M5 20h14"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">SOFTEN THE DETAILS</span><h3>Blur Image</h3><p>Soften the whole image or brush blur onto selected areas.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+</div>
+                <a class="home-promo-more" href="#image-tools-color">Browse Color tools <span aria-hidden="true">↘</span></a>
+            </article>
+            
+        </div>
+        <div class="home-promo-controls" aria-label="Slider controls"><button type="button" data-promo-prev aria-label="Previous slide">‹</button><div class="home-promo-dots"><button type="button" data-promo-dot aria-label="Go to overview slide" aria-current="true"></button><button type="button" data-promo-dot aria-label="Go to Edit slide" aria-current="false"></button><button type="button" data-promo-dot aria-label="Go to Transform slide" aria-current="false"></button><button type="button" data-promo-dot aria-label="Go to Optimize slide" aria-current="false"></button><button type="button" data-promo-dot aria-label="Go to Documents slide" aria-current="false"></button><button type="button" data-promo-dot aria-label="Go to Metadata slide" aria-current="false"></button><button type="button" data-promo-dot aria-label="Go to Color slide" aria-current="false"></button></div><button type="button" data-promo-next aria-label="Next slide">›</button></div>
+        <span class="home-promo-progress" data-promo-progress aria-hidden="true"></span>
+    </section>
+    <section class="home-tools-section" id="image-tools" aria-label="Image tools">
+        <section class="home-tools-section home-category-section" id="image-tools-edit" aria-labelledby="home-category-edit"><div class="home-section-heading"><div><span class="eyebrow">IMAGE TOOLS</span><h2 id="home-category-edit">Edit</h2></div><span class="home-tool-count">06 TOOLS</span></div><div class="home-tools-grid"><a class="home-tool-card home-tool-adjust" href="/adjust-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FINE-TUNE EVERY TONE</span>
+        
+        <span class="home-adjust-visual"><span class="home-adjust-photo"><i></i><b></b><em></em></span><span class="home-adjust-slider"><i></i><b></b></span><span class="home-adjust-slider adjust-slider-two"><i></i><b></b></span><span class="home-adjust-slider adjust-slider-three"><i></i><b></b></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FINE-TUNE EVERY TONE</span><h3>Adjust Image</h3><p>Fine-tune brightness, contrast, saturation, hue and sepia.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-sharpen" href="/sharpen-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">BRING OUT THE DETAILS</span>
+        
+        <span class="home-sharpen-visual"><span class="home-sharpen-photo"><i></i><b></b><em></em><strong></strong></span><span class="home-sharpen-divider"><i>↔</i></span><span class="home-sharpen-badge">DETAIL +</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">BRING OUT THE DETAILS</span><h3>Sharpen Image</h3><p>Bring out fine details with adjustable image sharpness.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-blur" href="/blur-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">SOFTEN THE DETAILS</span>
+        
+        <span class="home-blur-visual"><span class="home-blur-photo"><i></i><b></b><em></em></span><span class="home-blur-patch"></span><span class="home-blur-brush">✦</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M3 8c3-4 6 4 9 0s6 4 9 0M3 15c3-4 6 4 9 0s6 4 9 0"/><path d="M5 20h14"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">SOFTEN THE DETAILS</span><h3>Blur Image</h3><p>Soften the whole image or brush blur onto selected areas.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-sketch" href="/photo-to-sketch/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">MAKE IT ART</span>
+        
+        <span class="home-sketch-visual"><i></i><b></b><em></em><small>✎</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m4 16 10-10 5 5L9 21H4v-5Z"/><path d="m12 8 5 5M3 21h18M6 3l.7 1.7L8.5 5.5l-1.8.8L6 8l-.7-1.7-1.8-.8 1.8-.8L6 3Z"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">MAKE IT ART</span><h3>Photo to Sketch</h3><p>Turn a photo into a sketch, cartoon, embossed or classic tone image.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-grayscale" href="/grayscale-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">A STUDY IN TONE</span>
+        
+        <span class="home-grayscale-visual"><i></i><b></b><em></em><small>B&amp;W</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/><path d="M12 7v10"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">A STUDY IN TONE</span><h3>Grayscale / Black &amp; White</h3><p>Convert photos to black and white with natural or channel-based tones.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-ascii" href="/ascii-art-converter/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">PICTURES MADE OF TYPE</span>
+        
+        <span class="home-ascii-visual"><code>@@#%<br>##*+<br>+*##</code><small>ASCII</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 5h4v4H4zM10 5h4v4h-4zM16 5h4v4h-4zM4 11h4v4H4zM16 11h4v4h-4zM4 17h4v2H4zM10 17h4v2h-4zM16 17h4v2h-4z"/><path d="M10 11h4v4h-4z"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">PICTURES MADE OF TYPE</span><h3>ASCII Art Converter</h3><p>Turn an image into copyable text art with adjustable width and colour.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+
+</div></section><section class="home-tools-section home-category-section" id="image-tools-transform" aria-labelledby="home-category-transform"><div class="home-section-heading"><div><span class="eyebrow">IMAGE TOOLS</span><h2 id="home-category-transform">Transform</h2></div><span class="home-tool-count">11 TOOLS</span></div><div class="home-tools-grid"><a class="home-tool-card home-tool-resize" href="/resize-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FIND YOUR FRAME</span>
+        
+        <span class="home-resize-frame"><span class="home-resize-corner top-left"></span><span class="home-resize-corner top-right"></span><span class="home-resize-corner bottom-left"></span><span class="home-resize-corner bottom-right"></span>1200 × 800<small> px</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h3M8 8v3m8 5h-3m3 0v-3M8 8l4 4m4 4-4-4"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FIND YOUR FRAME</span><h3>Resize Image</h3><p>Set exact pixel dimensions or resize by percentage.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-crop" href="/crop-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FRAME THE MOMENT</span>
+        
+        <span class="home-crop-visual"><span class="home-crop-photo"><i></i><b></b><em></em></span><span class="home-crop-box"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 3v12a3 3 0 0 0 3 3h12M3 6h12a3 3 0 0 1 3 3v12"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FRAME THE MOMENT</span><h3>Crop Image</h3><p>Draw and resize a crop area with freeform or locked aspect ratios.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-circle" href="/circle-crop/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">A PERFECT ROUND FRAME</span>
+        
+        <span class="home-circle-visual"><span class="home-circle-photo"><i></i><b></b><em></em></span><span class="home-circle-outline"></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4v16"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">A PERFECT ROUND FRAME</span><h3>Circle Crop</h3><p>Frame any image into a circle and export it your way.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-rotate" href="/rotate-flip-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">TURN IT, FLIP IT</span>
+        
+        <span class="home-rotate-visual"><span class="home-rotate-photo"><i></i><b></b></span><span class="home-rotate-arrows">↻<small>↔</small></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 8a8 8 0 0 1 14-3l2 2M20 4v3h-3M20 16a8 8 0 0 1-14 3l-2-2m0 3v-3h3"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">TURN IT, FLIP IT</span><h3>Rotate &amp; Flip Image</h3><p>Rotate by any angle or flip horizontally and vertically.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-collage" href="/collage-maker/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">BRING PHOTOS TOGETHER</span>
+        
+        <span class="home-collage-visual"><i></i><b></b><em></em><strong></strong><small>+</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="4" width="13" height="14" rx="1.5"/><path d="M7 8h5m-5 4h5M6 21l5-3m1-12 8-3v14l-5 3"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">BRING PHOTOS TOGETHER</span><h3>Collage Maker</h3><p>Arrange your photos into a custom collage with flexible layouts.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-watermark" href="/add-watermark/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">MAKE IT YOURS</span>
+        
+        <span class="home-watermark-visual"><span class="home-watermark-photo"><i></i><b></b><em>© PIXASHARE</em></span><span class="home-watermark-drop">✦</span><span class="home-watermark-stamp">WATERMARK</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"/><path d="M8 12h8m-4-4v8"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">MAKE IT YOURS</span><h3>Add Watermark</h3><p>Protect your images with a custom text or image watermark.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-add-border" href="/add-border/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">FRAME IT WITH COLOR</span>
+        
+        <span class="home-add-border-visual"><i></i><b></b><em></em></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M3 8h4m10 0h4M3 16h4m10 0h4"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">FRAME IT WITH COLOR</span><h3>Add Border</h3><p>Add a solid, gradient, dashed or double border to an image.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-frame" href="/add-border-frame/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">A FINISHED FRAME</span>
+        
+        <span class="home-frame-visual"><span class="home-frame-photo"><i></i><b></b><em></em></span><span class="home-frame-edge"></span><span class="home-frame-corner">✦</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="4" y="4" width="16" height="16" rx="3"/><rect x="7" y="7" width="10" height="10" rx="1"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">A FINISHED FRAME</span><h3>Add Border Frame</h3><p>Add a solid, gradient or patterned frame to your image.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-text" href="/text-overlay/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">WORDS ON YOUR IMAGE</span>
+        
+        <span class="home-text-visual"><span class="home-text-photo"><i></i><b></b><em></em></span><span class="home-text-sample">A moment<br><small>worth keeping</small></span><span class="home-text-cursor"></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 6h16M12 6v13M8 19h8"/><path d="m8 10 4 3 4-3"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">WORDS ON YOUR IMAGE</span><h3>Text Overlay</h3><p>Add a caption, title or label with custom type and outline.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-annotator" href="/image-annotator/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">MAKE YOUR POINT CLEAR</span>
+        
+        <span class="home-annotator-visual"><span class="home-annotator-photo"><i></i><b></b><em></em></span><span class="home-annotator-box"></span><span class="home-annotator-arrow">↗</span><span class="home-annotator-note">NOTE</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m4 20 4.5-1.2L20 7.3 16.7 4 5.2 15.5 4 20Z"/><path d="m14.8 5.9 3.3 3.3M4 20h7"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">MAKE YOUR POINT CLEAR</span><h3>Image Annotator</h3><p>Mark up images with arrows, boxes, text and highlights.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-favicon" href="/favicon-generator/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">A SMALL MARK, EVERYWHERE</span>
+        
+        <span class="home-favicon-visual"><span class="home-favicon-star">★</span><span class="home-favicon-sizes"><i>16</i><i>32</i><i>64</i><i>180</i><i>512</i></span><small>ICON SET</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.3-.9L12 2.8Z"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">A SMALL MARK, EVERYWHERE</span><h3>Favicon Generator</h3><p>Create a complete set of favicon sizes, an ICO file and ready-to-use HTML tags.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+
+</div></section><section class="home-tools-section home-category-section" id="image-tools-optimize" aria-labelledby="home-category-optimize"><div class="home-section-heading"><div><span class="eyebrow">IMAGE TOOLS</span><h2 id="home-category-optimize">Optimize</h2></div><span class="home-tool-count">02 TOOLS</span></div><div class="home-tools-grid"><a class="home-tool-card home-tool-compress" href="/compress-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">LIGHTER, READY TO SHARE</span>
+        
+        <span class="home-compress-visual"><span class="home-compress-file">JPG</span><span class="home-compress-lines"><i></i><i></i><i></i></span><span class="home-compress-down">↓</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M5 8h14v11H5zM8 5h8M9 11h6m-6 4h4"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">LIGHTER, READY TO SHARE</span><h3>Image Compressor</h3><p>Reduce file size and compare your estimated savings.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-background" href="/remove-background/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">CLEAN CUTOUTS</span>
+        
+        <span class="home-cutout-visual"><span class="home-checker-pattern"></span><span class="home-cutout-person"><i></i><b></b></span><span class="home-cutout-spark">✦</span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="m4 5 16 14M4 19 20 5"/><path d="M8 9 5 6m11 9 3 3M8 15l-3 3m11-9 3-3"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">CLEAN CUTOUTS</span><h3>Remove Background</h3><p>Make solid-color backgrounds transparent in your browser.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+
+</div></section><section class="home-tools-section home-category-section" id="image-tools-documents" aria-labelledby="home-category-documents"><div class="home-section-heading"><div><span class="eyebrow">IMAGE TOOLS</span><h2 id="home-category-documents">Documents</h2></div><span class="home-tool-count">05 TOOLS</span></div><div class="home-tools-grid"><a class="home-tool-card home-tool-pdf" href="/image-to-pdf/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">PAGES, READY TO SHARE</span>
+        
+        <span class="home-pdf-visual"><i></i><b></b><em></em><small>PDF</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h8m-8 3h8m-8 3h6"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">PAGES, READY TO SHARE</span><h3>Image to PDF</h3><p>Combine photos into a PDF with flexible page size and image fit.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-pdf-image" href="/pdf-to-image/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">EVERY PAGE, AN IMAGE</span>
+        
+        <span class="home-pdf-image-visual"><span class="home-pdf-image-sheet"><i></i><i></i><i></i></span><span class="home-pdf-image-arrow">→</span><span class="home-pdf-image-thumbs"><i></i><i></i><i></i></span><small>JPG · PNG</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h5m-5 3h4"/><path d="M16 13v6m-2-2 2 2 2-2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">EVERY PAGE, AN IMAGE</span><h3>PDF to Image</h3><p>Turn each page of a PDF into a clear JPG or PNG image.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-pdf-image" href="/extract-images-from-pdf/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">PDF PAGES, EXTRACTED</span>
+        
+        <span class="home-pdf-image-visual"><span class="home-pdf-image-sheet"><i></i><i></i><i></i></span><span class="home-pdf-image-arrow">→</span><span class="home-pdf-image-thumbs"><i></i><i></i><i></i></span><small>JPG · PNG</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h6M9 15h4"/><path d="M16 14v5m-2-2 2 2 2-2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">PDF PAGES, EXTRACTED</span><h3>Extract Images from PDF</h3><p>Extract each PDF page as a separate JPG or PNG image.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-docx-jpg" href="/docs-tool-jpg/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">DOCUMENTS, AS IMAGES</span>
+        
+        <span class="home-docx-jpg-visual"><span class="home-docx-page"><i></i><i></i><i></i><i></i><b>DOCX</b></span><span class="home-docx-arrow">→</span><span class="home-docx-thumb"><i></i><i></i><i></i><small>JPG</small></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h8M9 15h8M9 18h5"/><path d="M17 14v6"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">DOCUMENTS, AS IMAGES</span><h3>Docs Tool JPG</h3><p>Turn Word document pages into JPG images, right in your browser.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-docx-png" href="/docs-to-png/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">DOCUMENTS, AS IMAGES</span>
+        
+        <span class="home-docx-png-visual"><span class="home-docx-png-page"><i></i><i></i><i></i><i></i><b>DOCX</b></span><span class="home-docx-png-arrow">→</span><span class="home-docx-png-thumb"><i></i><i></i><i></i><small>PNG</small></span></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 12h8M9 15h8M9 18h5"/><path d="M17 14v6"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">DOCUMENTS, AS IMAGES</span><h3>Docs to PNG</h3><p>Turn Word document pages into PNG images, right in your browser.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+
+</div></section><section class="home-tools-section home-category-section" id="image-tools-metadata" aria-labelledby="home-category-metadata"><div class="home-section-heading"><div><span class="eyebrow">IMAGE TOOLS</span><h2 id="home-category-metadata">Metadata</h2></div><span class="home-tool-count">04 TOOLS</span></div><div class="home-tools-grid"><a class="home-tool-card home-tool-metadata" href="/exif-viewer/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">SEE WHAT YOUR PHOTO HOLDS</span>
+        
+        <span class="home-exif-visual"><span class="home-exif-photo"><i></i><b></b></span><span class="home-exif-sheet"><strong>PHOTO DATA</strong><i>CAMERA · DATE</i><i>ISO · LENS</i><i>LOCATION · GPS</i></span><small>EXIF</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 12h7M9 15h7M9 18h4"/><circle cx="4" cy="7" r="1"/><circle cx="4" cy="13" r="1"/><circle cx="4" cy="19" r="1"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">SEE WHAT YOUR PHOTO HOLDS</span><h3>EXIF Viewer</h3><p>Inspect photo details and embedded EXIF camera, capture and GPS metadata privately.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-metadata" href="/exif-remover/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">SHARE WITH PRIVACY</span>
+        
+        <span class="home-exif-visual"><span class="home-exif-photo"><i></i><b></b></span><span class="home-exif-sheet"><strong>PRIVACY CLEAN</strong><i>GPS · REMOVED</i><i>CAMERA · CLEARED</i><i>READY TO SHARE</i></span><small>CLEAN</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13M8 12h3m2 0h3M12 8v2m0 4v2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">SHARE WITH PRIVACY</span><h3>EXIF Remover</h3><p>Remove embedded photo metadata locally before sharing a cleaner copy.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-base64" href="/image-to-base64/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">IMAGE · ENCODED</span>
+        
+        <span class="home-base64-visual"><span class="home-base64-image"><i></i><b></b><em></em></span><span class="home-base64-code">data:image/<strong>base64</strong>,<i>AQID…</i></span><small>ENCODE</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 6h16v12H4z"/><path d="m7 14 3-3 2 2 2-4 3 5M8 21h8M12 18v3"/><path d="m8 9 1.5-1.5L11 9m2 0 1.5-1.5L16 9"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">IMAGE · ENCODED</span><h3>Image to Base64</h3><p>Convert an image into a copyable Data URL or raw Base64 string.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+<a class="home-tool-card home-tool-steganography" href="/image-steganography/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">HIDE A MESSAGE IN PLAIN SIGHT</span>
+        
+        <span class="home-steganography-visual"><span class="home-steganography-picture"><i></i><b></b><em></em></span><span class="home-steganography-lock">•••</span><small>HIDDEN</small></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h.01M11 13h.01M15 13h.01M7 17h.01M11 17h.01M15 17h.01"/><path d="M18 4v4"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">HIDE A MESSAGE IN PLAIN SIGHT</span><h3>Image Steganography</h3><p>Hide a message or file in an image and recover it privately.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+
+</div></section><section class="home-tools-section home-category-section" id="image-tools-color" aria-labelledby="home-category-color"><div class="home-section-heading"><div><span class="eyebrow">IMAGE TOOLS</span><h2 id="home-category-color">Color</h2></div><span class="home-tool-count">01 TOOLS</span></div><div class="home-tools-grid"><a class="home-tool-card home-tool-color" href="/color-converter/">
+    <div class="home-tool-art">
+        <span class="home-tool-art-label">PICK · CONVERT · CHECK</span>
+        
+        <span class="home-color-visual"><i></i><i></i><i></i><i></i><i></i><b>HEX ↔ RGB</b></span>
+        
+        <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="8" r="1.2"/><circle cx="8" cy="16" r="1.2"/><circle cx="16" cy="16" r="1.2"/>
+
+</svg>
+</span>
+    </div>
+    <div class="home-tool-copy"><div><span class="home-tool-kicker">PICK · CONVERT · CHECK</span><h3>Color Converter</h3><p>Pick colors from images, build palettes, convert HEX and RGB, and check contrast.</p></div><span class="home-tool-arrow" aria-hidden="true">↗</span></div>
+</a>
+
+</div></section>
+    </section>
+    <footer class="home-privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>No account is needed. Check each tool's note to see whether your file stays in your browser or is sent to this server for processing.</span></footer>
+</main>
+
+
+<footer class="site-footer">
+    <div class="wrap site-footer-inner">
+        <div class="site-footer-top">
+            <section class="site-footer-brand">
+                <a class="site-footer-logo" href="/">
+                    <svg class="site-footer-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="4.5" y="9" width="25" height="21" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 25.5 14.5 19l4 4 3.5-3.5 4.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.5" cy="14.5" r="2.3" fill="currentColor"/><path d="M11 5.5h19a2 2 0 0 1 2 2v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span class="site-footer-wordmark">PixaShare</span>
+                </a>
+            </section>
+        </div>
+        <section class="site-footer-tool-directory" aria-labelledby="footer-tools-title">
+            <h2 id="footer-tools-title">Image tools</h2>
+            <div class="site-footer-tool-groups">
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-edit">Edit</a></h3>
+                    <ul><li><a href="/adjust-image/">Adjust Image</a></li><li><a href="/sharpen-image/">Sharpen Image</a></li><li><a href="/blur-image/">Blur Image</a></li><li><a href="/photo-to-sketch/">Photo to Sketch</a></li><li><a href="/grayscale-image/">Grayscale / Black &amp; White</a></li><li><a href="/ascii-art-converter/">ASCII Art Converter</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-transform">Transform</a></h3>
+                    <ul><li><a href="/resize-image/">Resize Image</a></li><li><a href="/crop-image/">Crop Image</a></li><li><a href="/circle-crop/">Circle Crop</a></li><li><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a></li><li><a href="/collage-maker/">Collage Maker</a></li><li><a href="/add-watermark/">Add Watermark</a></li><li><a href="/add-border/">Add Border</a></li><li><a href="/add-border-frame/">Add Border Frame</a></li><li><a href="/text-overlay/">Text Overlay</a></li><li><a href="/image-annotator/">Image Annotator</a></li><li><a href="/favicon-generator/">Favicon Generator</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-optimize">Optimize</a></h3>
+                    <ul><li><a href="/compress-image/">Image Compressor</a></li><li><a href="/remove-background/">Remove Background</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-documents">Documents</a></h3>
+                    <ul><li><a href="/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf-to-image/">PDF to Image</a></li><li><a href="/extract-images-from-pdf/">Extract Images from PDF</a></li><li><a href="/docs-tool-jpg/">Docs Tool JPG</a></li><li><a href="/docs-to-png/">Docs to PNG</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-metadata">Metadata</a></h3>
+                    <ul><li><a href="/exif-viewer/">EXIF Viewer</a></li><li><a href="/exif-remover/">EXIF Remover</a></li><li><a href="/image-to-base64/">Image to Base64</a></li><li><a href="/image-steganography/">Image Steganography</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-color">Color</a></h3>
+                    <ul><li><a href="/color-converter/">Color Converter</a></li></ul>
+                </section>
+                
+                <nav class="site-footer-tool-group site-footer-policy-links" aria-label="Policies">
+                    <h3>Information</h3>
+                    <ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
+                </nav>
+            </div>
+        </section>
+        <div class="site-footer-bottom"><span>&copy; 2026 PixaShare</span></div>
+    </div>
+</footer>
+
+<div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+<script src="/static/js/theme-toggle.js?v=2"></script>
+<script src="/static/js/nav-category-menus.js?v=2" defer></script>
+<script src="/static/js/upload-limits.js?v=1"></script>
+<script data-page-script src="/static/js/home-grid-motion.js?v=2"></script><script data-page-script src="/static/js/home-promo-slider.js?v=3"></script><script data-page-script src="/static/js/app.js?v=33"></script>
+</body>
+</html>
+

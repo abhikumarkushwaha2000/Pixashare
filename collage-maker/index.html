@@ -1,0 +1,191 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="JhFez1q2FdSAJQrDKv9tZacWOMfVMKCvte9FP9cUjbLSIpT0Jn1onrfOo1EuzVRj">
+<script>
+document.documentElement.dataset.initialLoading = "true";
+let initialLoadFallback;
+const clearInitialLoading = () => {
+    delete document.documentElement.dataset.initialLoading;
+    window.clearTimeout(initialLoadFallback);
+};
+document.addEventListener("DOMContentLoaded", clearInitialLoading, { once: true });
+initialLoadFallback = window.setTimeout(clearInitialLoading, 4000);
+window.addEventListener("pageshow", (event) => { if (event.persisted) delete document.documentElement.dataset.initialLoading; });
+</script>
+<style>
+html[data-initial-loading="true"] body::before{content:"";position:fixed;z-index:10001;top:0;right:0;left:0;width:35%;height:3px;background:#4f46e5;box-shadow:0 0 12px #4f46e588;animation:pixa-initial-sweep .95s ease-in-out infinite alternate;pointer-events:none}
+@keyframes pixa-initial-sweep{from{transform:translateX(0) scaleX(.55);transform-origin:left}to{transform:translateX(185%) scaleX(1.1);transform-origin:left}}
+@media(prefers-reduced-motion:reduce){html[data-initial-loading="true"] body::before{width:64%;animation:none}}
+</style>
+<title>Collage Maker · PixaShare</title>
+<link rel="stylesheet" href="/static/css/base.css?v=81">
+<link rel="stylesheet" href="/static/css/mobile-responsive.css?v=1">
+    <link rel="stylesheet" href="/static/css/site-footer.css?v=3">
+<link rel="stylesheet" href="/static/css/category-nav.css?v=3">
+<link rel="stylesheet" href="/static/css/mobile-navigation.css?v=1">
+<link data-page-style rel="stylesheet" href="/static/css/collage-maker.css?v=1">
+<link rel="stylesheet" href="/static/css/tool-button-colors.css?v=1">
+<script>
+(function(){
+    const savedTheme=localStorage.getItem("theme");
+    document.documentElement.dataset.theme=savedTheme||"dark";
+})();
+</script>
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="/">PixaShare</a>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-mobile-nav-toggle>
+        <span class="mobile-nav-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden">Open navigation</span>
+    </button>
+    <nav id="primary-navigation" aria-label="Main navigation">
+        <a href="/" >Home</a>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Edit</summary>
+            <div class="nav-category-menu" aria-label="Edit tools">
+                <a href="/adjust-image/">Adjust Image</a><a href="/sharpen-image/">Sharpen Image</a><a href="/blur-image/">Blur Image</a><a href="/photo-to-sketch/">Photo to Sketch</a><a href="/grayscale-image/">Grayscale / Black &amp; White</a><a href="/ascii-art-converter/">ASCII Art Converter</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Transform</summary>
+            <div class="nav-category-menu" aria-label="Transform tools">
+                <a href="/resize-image/">Resize Image</a><a href="/crop-image/">Crop Image</a><a href="/circle-crop/">Circle Crop</a><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a><a href="/collage-maker/">Collage Maker</a><a href="/add-watermark/">Add Watermark</a><a href="/add-border/">Add Border</a><a href="/add-border-frame/">Add Border Frame</a><a href="/text-overlay/">Text Overlay</a><a href="/image-annotator/">Image Annotator</a><a href="/favicon-generator/">Favicon Generator</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Optimize</summary>
+            <div class="nav-category-menu" aria-label="Optimize tools">
+                <a href="/compress-image/">Image Compressor</a><a href="/remove-background/">Remove Background</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Documents</summary>
+            <div class="nav-category-menu" aria-label="Documents tools">
+                <a href="/image-to-pdf/">Image to PDF</a><a href="/pdf-to-image/">PDF to Image</a><a href="/extract-images-from-pdf/">Extract Images from PDF</a><a href="/docs-tool-jpg/">Docs Tool JPG</a><a href="/docs-to-png/">Docs to PNG</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Metadata</summary>
+            <div class="nav-category-menu" aria-label="Metadata tools">
+                <a href="/exif-viewer/">EXIF Viewer</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-to-base64/">Image to Base64</a><a href="/image-steganography/">Image Steganography</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Color</summary>
+            <div class="nav-category-menu" aria-label="Color tools">
+                <a href="/color-converter/">Color Converter</a>
+            </div>
+        </details>
+        
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true" data-theme-icon>☾</span></button>
+    </nav>
+</header>
+
+<div id="page-messages">
+
+</div>
+
+
+<main class="wrap collage-page" data-collage-maker data-tool-analytics="collage-maker">
+    <header class="collage-heading">
+        <span class="collage-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="14" rx="1.5"/><path d="M7 8h5m-5 4h5M6 21l5-3m1-12 8-3v14l-5 3"/></svg></span>
+        <div><span class="eyebrow">PIXASHARE · COLLAGE &amp; LAYOUT</span><h1>Collage Maker</h1><p>Bring your photos together in a layout that feels like yours.</p></div>
+    </header>
+
+    <section class="collage-controls" aria-label="Collage settings">
+        <label class="collage-field collage-layout-field"><span>LAYOUT</span><select data-collage-layout disabled aria-label="Collage layout"><option value="grid">Grid (auto)</option><option value="horizontal">Horizontal Strip</option><option value="vertical">Vertical Strip</option><option value="feature-right">2 + 1 (featured)</option><option value="feature-bottom">1 + 2 (featured left)</option></select></label>
+        <label class="collage-field collage-gap-field"><span>GAP (PX)</span><span class="collage-range-row"><input type="range" min="0" max="48" value="6" data-collage-gap disabled aria-label="Space between photos"><output data-collage-gap-value>6px</output></span></label>
+        <label class="collage-field collage-color-field"><span>GAP COLOR</span><input type="color" value="#ffffff" data-collage-color disabled aria-label="Gap color"></label>
+        <fieldset class="collage-field collage-format-field"><legend>FORMAT</legend><div class="collage-formats"><label><input type="radio" name="collage-format" value="image/jpeg" checked disabled data-collage-format><span>JPG</span></label><label><input type="radio" name="collage-format" value="image/png" disabled data-collage-format><span>PNG</span></label><label><input type="radio" name="collage-format" value="image/webp" disabled data-collage-format><span>WEBP</span></label></div></fieldset>
+    </section>
+
+    <section class="collage-board" aria-label="Collage preview">
+        <div class="collage-board-top"><div><span class="eyebrow">LIVE COLLAGE</span><h2>Your photos, together</h2></div><span class="collage-count" data-collage-count>0 / 12 photos</span></div>
+        <input class="collage-file-input" type="file" accept="image/*" multiple data-collage-file aria-label="Choose photos for your collage">
+        <div class="collage-dropzone" data-collage-dropzone>
+            <div class="collage-empty" data-collage-empty><span class="collage-upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg></span><strong>Add a few photos to start</strong><span>Choose images or drag them into this area</span><small>Mix up to 12 JPG, PNG, WebP and browser-supported images</small><button class="primary collage-add-first" type="button" data-collage-add>Add Photos</button></div>
+            <canvas class="collage-canvas" data-collage-canvas hidden aria-label="Live collage preview"></canvas>
+        </div>
+        <div class="collage-photo-list" data-collage-photo-list aria-live="polite"></div>
+    </section>
+
+    <div class="collage-actions"><button class="primary collage-download" type="button" data-collage-download disabled>↓ Download Collage</button><button class="collage-add-more" type="button" data-collage-add disabled>＋ Add Photos</button><button class="collage-reset" type="button" data-collage-reset disabled>Reset</button></div>
+    <p class="collage-message" data-collage-message aria-live="polite">Add at least two photos to make a collage.</p>
+    <section class="collage-how-to tool-how-to" aria-labelledby="collage-how-to-title"><h2 id="collage-how-to-title">Make a collage</h2><ol><li>Add two or more photos from your device.</li><li>Choose a layout, set the spacing and pick a format.</li><li>Preview your collage, then download it to your device.</li></ol></section>
+</main>
+
+
+<footer class="site-footer">
+    <div class="wrap site-footer-inner">
+        <div class="site-footer-top">
+            <section class="site-footer-brand">
+                <a class="site-footer-logo" href="/">
+                    <svg class="site-footer-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="4.5" y="9" width="25" height="21" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 25.5 14.5 19l4 4 3.5-3.5 4.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.5" cy="14.5" r="2.3" fill="currentColor"/><path d="M11 5.5h19a2 2 0 0 1 2 2v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span class="site-footer-wordmark">PixaShare</span>
+                </a>
+            </section>
+        </div>
+        <section class="site-footer-tool-directory" aria-labelledby="footer-tools-title">
+            <h2 id="footer-tools-title">Image tools</h2>
+            <div class="site-footer-tool-groups">
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-edit">Edit</a></h3>
+                    <ul><li><a href="/adjust-image/">Adjust Image</a></li><li><a href="/sharpen-image/">Sharpen Image</a></li><li><a href="/blur-image/">Blur Image</a></li><li><a href="/photo-to-sketch/">Photo to Sketch</a></li><li><a href="/grayscale-image/">Grayscale / Black &amp; White</a></li><li><a href="/ascii-art-converter/">ASCII Art Converter</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-transform">Transform</a></h3>
+                    <ul><li><a href="/resize-image/">Resize Image</a></li><li><a href="/crop-image/">Crop Image</a></li><li><a href="/circle-crop/">Circle Crop</a></li><li><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a></li><li><a href="/collage-maker/">Collage Maker</a></li><li><a href="/add-watermark/">Add Watermark</a></li><li><a href="/add-border/">Add Border</a></li><li><a href="/add-border-frame/">Add Border Frame</a></li><li><a href="/text-overlay/">Text Overlay</a></li><li><a href="/image-annotator/">Image Annotator</a></li><li><a href="/favicon-generator/">Favicon Generator</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-optimize">Optimize</a></h3>
+                    <ul><li><a href="/compress-image/">Image Compressor</a></li><li><a href="/remove-background/">Remove Background</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-documents">Documents</a></h3>
+                    <ul><li><a href="/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf-to-image/">PDF to Image</a></li><li><a href="/extract-images-from-pdf/">Extract Images from PDF</a></li><li><a href="/docs-tool-jpg/">Docs Tool JPG</a></li><li><a href="/docs-to-png/">Docs to PNG</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-metadata">Metadata</a></h3>
+                    <ul><li><a href="/exif-viewer/">EXIF Viewer</a></li><li><a href="/exif-remover/">EXIF Remover</a></li><li><a href="/image-to-base64/">Image to Base64</a></li><li><a href="/image-steganography/">Image Steganography</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-color">Color</a></h3>
+                    <ul><li><a href="/color-converter/">Color Converter</a></li></ul>
+                </section>
+                
+                <nav class="site-footer-tool-group site-footer-policy-links" aria-label="Policies">
+                    <h3>Information</h3>
+                    <ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
+                </nav>
+            </div>
+        </section>
+        <div class="site-footer-bottom"><span>&copy; 2026 PixaShare</span></div>
+    </div>
+</footer>
+
+<div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+<script src="/static/js/theme-toggle.js?v=2"></script>
+<script src="/static/js/nav-category-menus.js?v=2" defer></script>
+<script src="/static/js/upload-limits.js?v=1"></script>
+<script src="/static/js/collage-maker.js?v=1" data-page-script></script>
+</body>
+</html>
+

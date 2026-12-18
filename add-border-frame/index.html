@@ -1,0 +1,199 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="Sp4O9XlCnqEJSsNpZocHuirXmAmQPOkQCmyfp57u1ox1R1fMYg4CSzuPWPLpCZzE">
+<script>
+document.documentElement.dataset.initialLoading = "true";
+let initialLoadFallback;
+const clearInitialLoading = () => {
+    delete document.documentElement.dataset.initialLoading;
+    window.clearTimeout(initialLoadFallback);
+};
+document.addEventListener("DOMContentLoaded", clearInitialLoading, { once: true });
+initialLoadFallback = window.setTimeout(clearInitialLoading, 4000);
+window.addEventListener("pageshow", (event) => { if (event.persisted) delete document.documentElement.dataset.initialLoading; });
+</script>
+<style>
+html[data-initial-loading="true"] body::before{content:"";position:fixed;z-index:10001;top:0;right:0;left:0;width:35%;height:3px;background:#4f46e5;box-shadow:0 0 12px #4f46e588;animation:pixa-initial-sweep .95s ease-in-out infinite alternate;pointer-events:none}
+@keyframes pixa-initial-sweep{from{transform:translateX(0) scaleX(.55);transform-origin:left}to{transform:translateX(185%) scaleX(1.1);transform-origin:left}}
+@media(prefers-reduced-motion:reduce){html[data-initial-loading="true"] body::before{width:64%;animation:none}}
+</style>
+<title>Add Border Frame · PixaShare</title>
+<link rel="stylesheet" href="/static/css/base.css?v=81">
+<link rel="stylesheet" href="/static/css/mobile-responsive.css?v=1">
+    <link rel="stylesheet" href="/static/css/site-footer.css?v=3">
+<link rel="stylesheet" href="/static/css/category-nav.css?v=3">
+<link rel="stylesheet" href="/static/css/mobile-navigation.css?v=1">
+<link data-page-style rel="stylesheet" href="/static/css/add-border-frame.css?v=2">
+<link rel="stylesheet" href="/static/css/tool-button-colors.css?v=1">
+<script>
+(function(){
+    const savedTheme=localStorage.getItem("theme");
+    document.documentElement.dataset.theme=savedTheme||"dark";
+})();
+</script>
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="/">PixaShare</a>
+    <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-mobile-nav-toggle>
+        <span class="mobile-nav-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="visually-hidden">Open navigation</span>
+    </button>
+    <nav id="primary-navigation" aria-label="Main navigation">
+        <a href="/" >Home</a>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Edit</summary>
+            <div class="nav-category-menu" aria-label="Edit tools">
+                <a href="/adjust-image/">Adjust Image</a><a href="/sharpen-image/">Sharpen Image</a><a href="/blur-image/">Blur Image</a><a href="/photo-to-sketch/">Photo to Sketch</a><a href="/grayscale-image/">Grayscale / Black &amp; White</a><a href="/ascii-art-converter/">ASCII Art Converter</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Transform</summary>
+            <div class="nav-category-menu" aria-label="Transform tools">
+                <a href="/resize-image/">Resize Image</a><a href="/crop-image/">Crop Image</a><a href="/circle-crop/">Circle Crop</a><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a><a href="/collage-maker/">Collage Maker</a><a href="/add-watermark/">Add Watermark</a><a href="/add-border/">Add Border</a><a href="/add-border-frame/">Add Border Frame</a><a href="/text-overlay/">Text Overlay</a><a href="/image-annotator/">Image Annotator</a><a href="/favicon-generator/">Favicon Generator</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Optimize</summary>
+            <div class="nav-category-menu" aria-label="Optimize tools">
+                <a href="/compress-image/">Image Compressor</a><a href="/remove-background/">Remove Background</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Documents</summary>
+            <div class="nav-category-menu" aria-label="Documents tools">
+                <a href="/image-to-pdf/">Image to PDF</a><a href="/pdf-to-image/">PDF to Image</a><a href="/extract-images-from-pdf/">Extract Images from PDF</a><a href="/docs-tool-jpg/">Docs Tool JPG</a><a href="/docs-to-png/">Docs to PNG</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Metadata</summary>
+            <div class="nav-category-menu" aria-label="Metadata tools">
+                <a href="/exif-viewer/">EXIF Viewer</a><a href="/exif-remover/">EXIF Remover</a><a href="/image-to-base64/">Image to Base64</a><a href="/image-steganography/">Image Steganography</a>
+            </div>
+        </details>
+        
+        <details class="nav-category-dropdown">
+            <summary aria-haspopup="true">Color</summary>
+            <div class="nav-category-menu" aria-label="Color tools">
+                <a href="/color-converter/">Color Converter</a>
+            </div>
+        </details>
+        
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch theme"><span aria-hidden="true" data-theme-icon>☾</span></button>
+    </nav>
+</header>
+
+<div id="page-messages">
+
+</div>
+
+
+<main class="wrap border-frame-page" data-border-frame data-tool-analytics="add-border-frame">
+    <header class="border-frame-heading">
+        <span class="border-frame-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="m8 14 2-2 2 2 2-3 2 3"/></svg></span>
+        <div><span class="eyebrow">PIXASHARE · IMAGE EDITING</span><h1>Add Border Frame</h1><p class="muted">Give your image a clean solid, gradient or patterned frame.</p></div>
+    </header>
+    <section class="border-frame-workspace" aria-label="Image frame controls">
+        <div class="border-frame-preview-panel">
+            <div class="border-frame-preview-label"><span>LIVE PREVIEW</span><span data-frame-dimensions></span></div>
+            <div class="border-frame-dropzone is-empty" data-frame-dropzone role="button" tabindex="0" aria-label="Choose an image to frame">
+                <input class="border-frame-file-input" type="file" accept="image/*" data-frame-file aria-label="Choose image to frame" aria-hidden="true" tabindex="-1">
+                <div class="border-frame-empty" data-frame-empty><span class="border-frame-upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg></span><strong>Choose an image</strong><span>or drag and drop it here</span><small>JPG, PNG, WebP, GIF and browser-supported image formats</small></div>
+                <canvas class="border-frame-canvas" data-frame-preview hidden aria-label="Live image frame preview"></canvas>
+            </div>
+            <div class="border-frame-source" data-frame-source hidden><span data-frame-filename></span><span data-frame-original></span></div>
+        </div>
+        <aside class="border-frame-settings" aria-label="Frame settings">
+            <label class="border-frame-range"><span>BORDER SIZE <output data-frame-output="size">24 px</output></span><input type="range" min="0" max="100" step="1" value="24" data-frame-control="size" disabled></label>
+            <label class="border-frame-color"><span>BORDER COLOR</span><span class="border-frame-color-row"><input type="color" value="#f2f2f2" data-frame-control="color" aria-label="Border color" disabled><small>Solid color</small></span></label>
+            <label class="border-frame-select"><span>BORDER STYLE</span><select data-frame-control="style" disabled><option value="solid">Solid</option><option value="gradient">Gradient</option><option value="double">Double line</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></label>
+            <label class="border-frame-color" data-frame-gradient-field hidden><span>GRADIENT COLOR</span><span class="border-frame-color-row"><input type="color" value="#a8ed67" data-frame-control="color2" aria-label="Gradient second color" disabled><small>Second color</small></span></label>
+            <label class="border-frame-range"><span>CORNER RADIUS <output data-frame-output="radius">20 px</output></span><input type="range" min="0" max="120" step="1" value="20" data-frame-control="radius" disabled></label>
+            <fieldset class="border-frame-format"><legend>EXPORT FORMAT</legend><div class="border-frame-format-options">
+                <label><input type="radio" name="frame-format" value="image/png" checked disabled data-frame-format><span>PNG</span></label>
+                <label><input type="radio" name="frame-format" value="image/jpeg" disabled data-frame-format><span>JPG</span></label>
+                <label><input type="radio" name="frame-format" value="image/webp" disabled data-frame-format><span>WEBP</span></label>
+            </div></fieldset>
+            <button class="primary border-frame-download" type="button" data-frame-download disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Download Framed Image</button>
+            <button class="border-frame-reset" type="button" data-frame-reset disabled>Reset Frame</button>
+            <button class="border-frame-new" type="button" data-frame-new disabled>Upload New</button>
+            <p class="border-frame-message" data-frame-message aria-live="polite">Upload an image to start framing.</p>
+            <p class="border-frame-privacy">Your image stays on this device. The original file is never changed.</p>
+        </aside>
+    </section>
+    <section class="border-frame-help" aria-labelledby="border-frame-help-title"><h2 id="border-frame-help-title">How to add a frame</h2><ol><li>Upload an image or drag it into the preview area.</li><li>Set the border size, style, colors and corner radius. The preview updates as you adjust them.</li><li>Choose PNG, JPG or WebP, then select <strong>Download Framed Image</strong>.</li></ol></section>
+</main>
+
+
+<footer class="site-footer">
+    <div class="wrap site-footer-inner">
+        <div class="site-footer-top">
+            <section class="site-footer-brand">
+                <a class="site-footer-logo" href="/">
+                    <svg class="site-footer-mark" viewBox="0 0 36 36" aria-hidden="true"><rect x="4.5" y="9" width="25" height="21" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 25.5 14.5 19l4 4 3.5-3.5 4.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23.5" cy="14.5" r="2.3" fill="currentColor"/><path d="M11 5.5h19a2 2 0 0 1 2 2v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span class="site-footer-wordmark">PixaShare</span>
+                </a>
+            </section>
+        </div>
+        <section class="site-footer-tool-directory" aria-labelledby="footer-tools-title">
+            <h2 id="footer-tools-title">Image tools</h2>
+            <div class="site-footer-tool-groups">
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-edit">Edit</a></h3>
+                    <ul><li><a href="/adjust-image/">Adjust Image</a></li><li><a href="/sharpen-image/">Sharpen Image</a></li><li><a href="/blur-image/">Blur Image</a></li><li><a href="/photo-to-sketch/">Photo to Sketch</a></li><li><a href="/grayscale-image/">Grayscale / Black &amp; White</a></li><li><a href="/ascii-art-converter/">ASCII Art Converter</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-transform">Transform</a></h3>
+                    <ul><li><a href="/resize-image/">Resize Image</a></li><li><a href="/crop-image/">Crop Image</a></li><li><a href="/circle-crop/">Circle Crop</a></li><li><a href="/rotate-flip-image/">Rotate &amp; Flip Image</a></li><li><a href="/collage-maker/">Collage Maker</a></li><li><a href="/add-watermark/">Add Watermark</a></li><li><a href="/add-border/">Add Border</a></li><li><a href="/add-border-frame/">Add Border Frame</a></li><li><a href="/text-overlay/">Text Overlay</a></li><li><a href="/image-annotator/">Image Annotator</a></li><li><a href="/favicon-generator/">Favicon Generator</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-optimize">Optimize</a></h3>
+                    <ul><li><a href="/compress-image/">Image Compressor</a></li><li><a href="/remove-background/">Remove Background</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-documents">Documents</a></h3>
+                    <ul><li><a href="/image-to-pdf/">Image to PDF</a></li><li><a href="/pdf-to-image/">PDF to Image</a></li><li><a href="/extract-images-from-pdf/">Extract Images from PDF</a></li><li><a href="/docs-tool-jpg/">Docs Tool JPG</a></li><li><a href="/docs-to-png/">Docs to PNG</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-metadata">Metadata</a></h3>
+                    <ul><li><a href="/exif-viewer/">EXIF Viewer</a></li><li><a href="/exif-remover/">EXIF Remover</a></li><li><a href="/image-to-base64/">Image to Base64</a></li><li><a href="/image-steganography/">Image Steganography</a></li></ul>
+                </section>
+                
+                <section class="site-footer-tool-group">
+                    <h3><a data-no-spa href="/#image-tools-color">Color</a></h3>
+                    <ul><li><a href="/color-converter/">Color Converter</a></li></ul>
+                </section>
+                
+                <nav class="site-footer-tool-group site-footer-policy-links" aria-label="Policies">
+                    <h3>Information</h3>
+                    <ul><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul>
+                </nav>
+            </div>
+        </section>
+        <div class="site-footer-bottom"><span>&copy; 2026 PixaShare</span></div>
+    </div>
+</footer>
+
+<div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+<script src="/static/js/theme-toggle.js?v=2"></script>
+<script src="/static/js/nav-category-menus.js?v=2" defer></script>
+<script src="/static/js/upload-limits.js?v=1"></script>
+<script src="/static/js/add-border-frame.js?v=2" data-page-script></script>
+</body>
+</html>
+
